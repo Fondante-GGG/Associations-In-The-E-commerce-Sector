@@ -50,7 +50,7 @@ class Command(BaseCommand):
         today = timezone.localtime().replace(hour=0, minute=0, second=0, microsecond=0)
 
         site = m.SiteSettings.objects.create(
-            phone="+996 (312) 555-000", email="info@example.kg", latitude=42.8746, longitude=74.6122,
+            phone="+996 (312) 555-000", email="info@example.kg", latitude=40.5122466, longitude=72.8053418,
             demo_notice=True, **tr(**SETTINGS),
         )
         for i, (value, label) in enumerate(STATS):
