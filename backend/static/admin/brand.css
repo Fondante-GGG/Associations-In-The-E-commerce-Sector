@@ -1,0 +1,7 @@
+.app-sidebar,.app-sidebar .sidebar-brand{background:#0c2d6b!important}
+.app-main{background:#f3f6fb}
+.st{display:inline-block;padding:3px 10px;border-radius:6px;font-weight:600;font-size:13px;white-space:nowrap}
+.st-new{background:#dbe4f3;color:#0c2d6b}.st-in_progress{background:#fbe8cf;color:#7a4510}
+.st-accepted{background:#d7f0e0;color:#0f5a30}.st-rejected{background:#f9dcdc;color:#8c1d1d}
+.login-box img,.login-logo img{width:84px!important;height:84px!important}
+textarea.vLargeTextField{height:110px}

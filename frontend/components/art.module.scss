@@ -1,0 +1,12 @@
+.van {
+  offset-path: path("M-20 722C220 668 420 724 660 688S1100 652 1460 690");
+  offset-distance: 38%;
+  offset-anchor: 0 0;
+  translate: 0 -14px;
+  animation: drive 26s linear infinite;
+}
+
+@keyframes drive {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}

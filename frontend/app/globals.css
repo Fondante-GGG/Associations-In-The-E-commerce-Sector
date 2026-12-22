@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), "PingFang SC", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  --color-brand: #1746a2;
+  --color-navy: #0c2d6b;
+  --color-ink: #12213d;
+  --color-muted: #4a5875;
+  --color-mist: #f3f6fb;
+  --color-sky: #dbe4f3;
+  --color-line: #e3e8f0;
+  --color-kraft: #e3b07a;
+  --color-danger: #b3261e;
+  --radius-btn: 6px;
+  --radius-card: 10px;
+  --radius-photo: 12px;
+}
+
+@layer base {
+  html { scroll-padding-top: 96px; }
+  body { @apply bg-white text-ink antialiased; font-size: 17px; line-height: 1.6; }
+  h1, h2, h3 { @apply font-bold text-balance; }
+  h1 { font-size: clamp(34px, 2.2vw + 26px, 52px); line-height: 1.1; letter-spacing: -0.025em; }
+  h2 { font-size: clamp(26px, 1vw + 22px, 34px); line-height: 1.2; letter-spacing: -0.018em; }
+  h3 { font-size: clamp(18px, 0.2vw + 17px, 19px); line-height: 1.35; }
+  :focus-visible { outline: 3px solid var(--color-kraft); outline-offset: 2px; border-radius: 4px; }
+  ::selection { background: var(--color-kraft); color: var(--color-ink); }
+  button, summary, select { cursor: pointer; }
+}
+
+@utility wrap { width: min(88%, 1240px); margin-inline: auto; }
+@utility band { padding-block: clamp(56px, 7vw, 96px); }
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-btn px-7 py-3 text-center text-base font-medium leading-tight transition-colors;
+    @apply bg-brand text-white hover:bg-navy active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-line { @apply border border-brand bg-white text-brand hover:bg-brand hover:text-white; }
+  .btn-white { @apply bg-white text-navy hover:bg-sky; }
+  .link { @apply inline-flex min-h-11 items-center gap-2 font-medium text-brand hover:text-navy; }
+  .link svg { transition: transform 0.2s; }
+  .link:hover svg { transform: translateX(4px); }
+  .chip { @apply inline-flex min-h-11 items-center rounded-btn border border-line bg-white px-4 text-[15px] text-ink transition-colors hover:border-brand; }
+  .chip[aria-current] { @apply border-brand bg-brand text-white; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}
