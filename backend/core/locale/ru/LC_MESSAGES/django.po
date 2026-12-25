@@ -1,0 +1,73 @@
+msgid ""
+msgstr ""
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#, python-format
+msgid "%(timesince)s ago"
+msgstr "%(timesince)s назад"
+
+msgid "Auto"
+msgstr "Авто"
+
+msgid "Choose language"
+msgstr "Выбрать язык"
+
+msgid "Collapsible"
+msgstr "Сворачиваемые разделы"
+
+msgid "Color Scheme"
+msgstr "Цветовая схема"
+
+msgid "Copyright"
+msgstr "Авторские права"
+
+msgid "Customise"
+msgstr "Настроить"
+
+msgid "Dark"
+msgstr "Тёмная"
+
+msgid "Light"
+msgstr "Светлая"
+
+msgid "Theme"
+msgstr "Тема"
+
+msgid "Date hierarchy"
+msgstr "Выбор по дате"
+
+msgid "Default form layout"
+msgstr "Вид формы по умолчанию"
+
+msgid "Form layout"
+msgstr "Вид формы"
+
+msgid "Go"
+msgstr "Выполнить"
+
+msgid "Horizontal tabs"
+msgstr "Горизонтальные вкладки"
+
+msgid "Vertical tabs"
+msgstr "Вертикальные вкладки"
+
+msgid "Single"
+msgstr "Одной страницей"
+
+msgid "Import"
+msgstr "Импорт"
+
+msgid "Main navigation"
+msgstr "Главное меню"
+
+msgid "Menu"
+msgstr "Меню"
+
+msgid "Next"
+msgstr "Далее"
+
+msgid "Previous"
+msgstr "Назад"

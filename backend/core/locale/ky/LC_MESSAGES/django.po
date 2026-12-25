@@ -1,0 +1,677 @@
+msgid ""
+msgstr ""
+"Language: ky\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "JPG, PNG или WebP до 10 МБ"
+msgstr "JPG, PNG же WebP, 10 МБга чейин"
+
+msgid "PDF, DOC, DOCX, XLS или XLSX до 10 МБ"
+msgstr "PDF, DOC, DOCX, XLS же XLSX, 10 МБга чейин"
+
+msgid "SEO-заголовок"
+msgstr "SEO-аталыш"
+
+msgid "SEO-описание"
+msgstr "SEO-сүрөттөмө"
+
+msgid "Абзац=p; Заголовок=h2; Подзаголовок=h3; Цитата=blockquote"
+msgstr "Абзац=p; Аталыш=h2; Кичи аталыш=h3; Цитата=blockquote"
+
+msgid "Админка ассоциации"
+msgstr "Ассоциациянын админкасы"
+
+msgctxt "slug"
+msgid "Адрес"
+msgstr "Шилтеме дареги"
+
+msgid "Адрес"
+msgstr "Дарек"
+
+msgid "Аналитика"
+msgstr "Аналитика"
+
+msgid "Анонс"
+msgstr "Анонс"
+
+msgid "Ассоциация"
+msgstr "Ассоциация"
+
+msgid "Ассоциация ЭК"
+msgstr "ЭК ассоциациясы"
+
+msgid "Ассоциация электронной коммерции Кыргызстана"
+msgstr "Кыргызстандын электрондук коммерция ассоциациясы"
+
+msgid "В работе"
+msgstr "Иштелүүдө"
+
+msgid "Введите телефон, например +996 700 123 456."
+msgstr "Телефонду жазыңыз, мисалы +996 700 123 456."
+
+msgid "Вводный абзац"
+msgstr "Кириш абзац"
+
+msgid "Весы"
+msgstr "Тараза"
+
+msgid "Вход в панель управления сайтом"
+msgstr "Сайтты башкаруу панелине кирүү"
+
+msgid "Выгрузить выбранное в Excel"
+msgstr "Тандалганды Excelге чыгаруу"
+
+msgid "Глобус"
+msgstr "Глобус"
+
+msgid "Дата"
+msgstr "Дата"
+
+msgid "Дата вступления"
+msgstr "Мүчө болгон күнү"
+
+msgid "Дата публикации"
+msgstr "Жарыяланган күнү"
+
+msgid "Долгота"
+msgstr "Узундук"
+
+msgid "Должность"
+msgstr "Кызматы"
+
+msgid "Доставка"
+msgstr "Жеткирүү"
+
+msgid "Заголовок"
+msgstr "Аталышы"
+
+msgid "Записалось"
+msgstr "Катталгандар"
+
+msgid "Защита"
+msgstr "Коргоо"
+
+msgid "Заявка"
+msgstr "Арыз"
+
+msgid "ИНН"
+msgstr "ИНН"
+
+msgid "ИНН состоит из 14 цифр."
+msgstr "ИНН 14 сандан турат."
+
+msgid "Иконка"
+msgstr "Иконка"
+
+msgid "Имя"
+msgstr "Аты"
+
+msgid "Имя и фамилия"
+msgstr "Аты-жөнү"
+
+msgid "Категория"
+msgstr "Категория"
+
+msgid "Количество мест"
+msgstr "Орундардын саны"
+
+msgid "Комментарий"
+msgstr "Комментарий"
+
+msgid "Комментарий менеджера"
+msgstr "Менеджердин комментарийи"
+
+msgid "Компания"
+msgstr "Компания"
+
+msgid "Контактное лицо"
+msgstr "Байланыш адамы"
+
+msgid "Коротко"
+msgstr "Кыскача"
+
+msgid "Логотип"
+msgstr "Логотип"
+
+msgid "Люди"
+msgstr "Адамдар"
+
+msgid "Место"
+msgstr "Өтүүчү жайы"
+
+msgid "Название"
+msgstr "Аталышы"
+
+msgid "Название ассоциации"
+msgstr "Ассоциациянын аталышы"
+
+msgid "Настройки сайта"
+msgstr "Сайттын жөндөөлөрү"
+
+msgid "Начало"
+msgstr "Башталышы"
+
+msgid "Новая"
+msgstr "Жаңы"
+
+msgid "Новые заявки"
+msgstr "Жаңы арыздар"
+
+msgid "Обложка"
+msgstr "Мукаба"
+
+msgid "Обложка (16:10)"
+msgstr "Мукаба (16:10)"
+
+msgid "Обработано"
+msgstr "Иштелди"
+
+msgid "Обработка"
+msgstr "Иштетүү"
+
+msgid "Обучение"
+msgstr "Окутуу"
+
+msgid "Окончание"
+msgstr "Аякташы"
+
+msgid "Окончание раньше начала."
+msgstr "Аякташы башталышынан эрте."
+
+msgid "Описание"
+msgstr "Сүрөттөмө"
+
+msgid "Опубликована"
+msgstr "Жарыяланган"
+
+msgid "Основное"
+msgstr "Негизги"
+
+msgid "Отклонена"
+msgstr "Четке кагылды"
+
+msgid "Открыть сайт"
+msgstr "Сайтты ачуу"
+
+msgid "Платежи"
+msgstr "Төлөмдөр"
+
+msgid "Плашка «демо-данные»"
+msgstr "«Демо-маалымат» тилкеси"
+
+msgid "Подпись"
+msgstr "Жазуусу"
+
+msgid "Показывать на сайте"
+msgstr "Сайтта көрсөтүү"
+
+msgid "Порядок"
+msgstr "Тартиби"
+
+msgid "Принята"
+msgstr "Кабыл алынды"
+
+msgid "Программа и описание"
+msgstr "Программа жана сүрөттөмө"
+
+msgid "Пусто: без ограничения"
+msgstr "Бош болсо: чектөөсүз"
+
+msgid "Регистрация открыта"
+msgstr "Каттоо ачык"
+
+msgid "Рубрика"
+msgstr "Рубрика"
+
+msgid "Сайт"
+msgstr "Сайт"
+
+msgid "Снимите галочку, когда замените примеры на реальные данные"
+msgstr "Мисалдарды чыныгы маалыматка алмаштырганда белгини алып салыңыз"
+
+msgid "Событие"
+msgstr "Иш-чара"
+
+msgid "Сообщение"
+msgstr "Билдирүү"
+
+msgid "Статус"
+msgstr "Статус"
+
+msgid "Текст"
+msgstr "Текст"
+
+msgid "Телефон"
+msgstr "Телефон"
+
+msgid "Файл"
+msgstr "Файл"
+
+msgid "Файл больше 10 МБ."
+msgstr "Файл 10 МБдан чоң."
+
+msgid "Фото"
+msgstr "Сүрөт"
+
+msgid "Цифра"
+msgstr "Сан"
+
+msgid "Часы работы"
+msgstr "Иш убактысы"
+
+msgid "Черновик"
+msgstr "Долбоор"
+
+msgid "Широта"
+msgstr "Кеңдик"
+
+msgid "документ"
+msgstr "документ"
+
+msgid "документы"
+msgstr "документтер"
+
+msgid "заявка на вступление"
+msgstr "мүчөлүккө арыз"
+
+msgid "заявки на вступление"
+msgstr "мүчөлүккө арыздар"
+
+msgid "категории участников"
+msgstr "мүчөлөрдүн категориялары"
+
+msgid "категория участников"
+msgstr "мүчөлөрдүн категориясы"
+
+msgid "направление"
+msgstr "багыт"
+
+msgid "направления"
+msgstr "багыттар"
+
+msgid "настройки сайта"
+msgstr "сайттын жөндөөлөрү"
+
+msgid "нет"
+msgstr "жок"
+
+msgid "новости"
+msgstr "жаңылыктар"
+
+msgid "новость"
+msgstr "жаңылык"
+
+msgid "регистрации на события"
+msgstr "иш-чараларга катталуулар"
+
+msgid "регистрация на событие"
+msgstr "иш-чарага катталуу"
+
+msgid "рубрика новостей"
+msgstr "жаңылыктар рубрикасы"
+
+msgid "рубрики новостей"
+msgstr "жаңылыктар рубрикалары"
+
+msgid "руководитель"
+msgstr "жетекчи"
+
+msgid "руководство"
+msgstr "жетекчилик"
+
+msgid "событие"
+msgstr "иш-чара"
+
+msgid "события"
+msgstr "иш-чаралар"
+
+msgid "сообщение"
+msgstr "билдирүү"
+
+msgid "сообщения"
+msgstr "билдирүүлөр"
+
+msgid "страница"
+msgstr "барак"
+
+msgid "страницы"
+msgstr "барактар"
+
+msgid "участник"
+msgstr "мүчө"
+
+msgid "участники"
+msgstr "мүчөлөр"
+
+msgid "цифра на главной"
+msgstr "башкы беттеги сан"
+
+msgid "цифры на главной"
+msgstr "башкы беттеги сандар"
+
+msgid "добавление"
+msgstr "кошуу"
+
+msgid "изменение"
+msgstr "өзгөртүү"
+
+msgid "удаление"
+msgstr "өчүрүү"
+
+msgid "просмотр"
+msgstr "көрүү"
+
+msgid "Редактор"
+msgstr "Редактор"
+
+msgid "Менеджер"
+msgstr "Менеджер"
+
+msgid "Администратор"
+msgstr "Администратор"
+
+#, python-format
+msgid "%(timesince)s ago"
+msgstr "%(timesince)s мурун"
+
+msgid "Auto"
+msgstr "Авто"
+
+msgid "Choose language"
+msgstr "Тилди тандоо"
+
+msgid "Collapsible"
+msgstr "Жыйылуучу бөлүмдөр"
+
+msgid "Color Scheme"
+msgstr "Түс схемасы"
+
+msgid "Copyright"
+msgstr "Автордук укук"
+
+msgid "Customise"
+msgstr "Ыңгайлаштыруу"
+
+msgid "Dark"
+msgstr "Караңгы"
+
+msgid "Light"
+msgstr "Жарык"
+
+msgid "Theme"
+msgstr "Тема"
+
+msgid "Date hierarchy"
+msgstr "Дата боюнча тандоо"
+
+msgid "Default form layout"
+msgstr "Форманын демейки көрүнүшү"
+
+msgid "Form layout"
+msgstr "Форманын көрүнүшү"
+
+msgid "Go"
+msgstr "Аткаруу"
+
+msgid "Horizontal tabs"
+msgstr "Туурасынан кеткен өтмөктөр"
+
+msgid "Vertical tabs"
+msgstr "Тигинен кеткен өтмөктөр"
+
+msgid "Single"
+msgstr "Бир барак менен"
+
+msgid "Import"
+msgstr "Импорт"
+
+msgid "Export"
+msgstr "Экспорт"
+
+msgid "Main navigation"
+msgstr "Башкы меню"
+
+msgid "Menu"
+msgstr "Меню"
+
+msgid "Next"
+msgstr "Кийинки"
+
+msgid "Previous"
+msgstr "Мурунку"
+
+msgid "New"
+msgstr "Жаңы"
+
+msgid "General"
+msgstr "Негизги"
+
+msgid "Logout"
+msgstr "Чыгуу"
+
+msgid "- Select an option -"
+msgstr "- Бирөөнү тандаңыз -"
+
+#, python-format
+msgid "Filter by %(field_name)s"
+msgstr "%(field_name)s боюнча чыпкалоо"
+
+#, python-format
+msgid "No %s matches the given query."
+msgstr "Суроого ылайык %s табылган жок."
+
+#, python-format
+msgid "The app \"%s\" could not be found."
+msgstr "\"%s\" колдонмосу табылган жок."
+
+#, python-format
+msgid "“%(value)s” is not a valid binary value."
+msgstr "“%(value)s” туура бинардык маани эмес."
+
+#, python-format
+msgid "Deleting the %(object_name)s “%(escaped_object)s” would result in deleting related objects, but your account doesn't have permission to delete the following types of objects:"
+msgstr "%(object_name)s “%(escaped_object)s” өчүрүлсө, ага байланышкан объекттер да өчүрүлөт, бирок сизде төмөнкү түрдөгү объекттерди өчүрүүгө укук жок:"
+
+#, python-format
+msgid "Deleting the %(object_name)s “%(escaped_object)s” would require deleting the following protected related objects:"
+msgstr "%(object_name)s “%(escaped_object)s” өчүрүү үчүн төмөнкү корголгон байланышкан объекттерди өчүрүү керек:"
+
+#, python-format
+msgid "Are you sure you want to delete the %(object_name)s “%(escaped_object)s”? All of the following related items will be deleted:"
+msgstr "%(object_name)s “%(escaped_object)s” өчүрүүнү каалайсызбы? Төмөнкү байланышкан объекттердин баары өчүрүлөт:"
+
+#, python-format
+msgid "%(model)s instance with %(field)s %(value)r is not a valid choice."
+msgstr "%(field)s %(value)r болгон %(model)s туура тандоо эмес."
+
+msgid "Add link"
+msgstr "Кошуу шилтемеси"
+
+msgid "Added:"
+msgstr "Кошулду:"
+
+msgid "Changed:"
+msgstr "Өзгөртүлдү:"
+
+msgid "Deleted:"
+msgstr "Өчүрүлдү:"
+
+msgid "After you’ve created a user, you’ll be able to edit more user options."
+msgstr "Колдонуучуну түзгөндөн кийин анын башка жөндөөлөрүн өзгөртө аласыз."
+
+msgid "All rights reserved."
+msgstr "Бардык укуктар корголгон."
+
+msgid "Breadcrumbs"
+msgstr "Навигация жолу"
+
+msgid "Change or view list link"
+msgstr "Тизмени өзгөртүү же көрүү шилтемеси"
+
+msgid "Conflicting form data submitted. Please try again."
+msgstr "Форманын карама-каршы маалыматы жөнөтүлдү. Кайра аракет кылыңыз."
+
+#, python-format
+msgid "Constraint “%(name)s” is violated."
+msgstr "“%(name)s” чектөөсү бузулду."
+
+msgid "Dashboard"
+msgstr "Башкаруу панели"
+
+msgid "Disable password-based authentication"
+msgstr "Сырсөз менен кирүүнү өчүрүү"
+
+msgid "Enable password-based authentication"
+msgstr "Сырсөз менен кирүүнү күйгүзүү"
+
+msgid "Enable password-based authentication for this user by setting a password."
+msgstr "Бул колдонуучуга сырсөз коюп, сырсөз менен кирүүнү күйгүзүңүз."
+
+msgid "Disabled"
+msgstr "Өчүк"
+
+msgid "Enabled"
+msgstr "Күйүк"
+
+#, python-format
+msgid "Ensure this value is a multiple of step size %(limit_value)s."
+msgstr "Маани %(limit_value)s кадамына бөлүнүшү керек."
+
+#, python-format
+msgid "Ensure this value is a multiple of step size %(limit_value)s, starting from %(offset)s, e.g. %(offset)s, %(valid_value1)s, %(valid_value2)s, and so on."
+msgstr "Маани %(offset)s баштап %(limit_value)s кадамы менен өсүшү керек, мисалы %(offset)s, %(valid_value1)s, %(valid_value2)s ж.б."
+
+#, python-format
+msgid "Enter a valid %(protocol)s address."
+msgstr "Туура %(protocol)s дарегин жазыңыз."
+
+msgid "Enter a valid domain name."
+msgstr "Туура домен атын жазыңыз."
+
+msgid "Enter a valid username. This value may contain only unaccented lowercase a-z and uppercase A-Z letters, numbers, and @/./+/-/_ characters."
+msgstr "Туура колдонуучу атын жазыңыз. Анда a-z жана A-Z латын тамгалары, сандар жана @/./+/-/_ белгилери гана болушу мүмкүн."
+
+msgid "Error:"
+msgstr "Ката:"
+
+msgid "Forgotten your login credentials?"
+msgstr "Кирүү маалыматыңызды унуттуңузбу?"
+
+msgid "Hide counts"
+msgstr "Сандарды жашыруу"
+
+msgid "Show counts"
+msgstr "Сандарды көрсөтүү"
+
+msgid "IPv4 or IPv6"
+msgstr "IPv4 же IPv6"
+
+msgid "In case you’ve forgotten, you are:"
+msgstr "Унутуп калсаңыз, сиздин атыңыз:"
+
+msgid "Jazzmin version"
+msgstr "Jazzmin версиясы"
+
+msgid "Model name"
+msgstr "Моделдин аталышы"
+
+msgid "No results found"
+msgstr "Эч нерсе табылган жок"
+
+#, python-format
+msgid "Pagination %(name)s"
+msgstr "%(name)s барактары"
+
+#, python-format
+msgid "Pagination %(name)s entries"
+msgstr "%(name)s жазууларынын барактары"
+
+msgid "Password-based authentication was disabled."
+msgstr "Сырсөз менен кирүү өчүрүлдү."
+
+msgid "Password-based authentication"
+msgstr "Сырсөз менен кирүү"
+
+msgid "Raw passwords are not stored, so there is no way to see the user’s password."
+msgstr "Сырсөздөр ачык түрдө сакталбайт, ошондуктан колдонуучунун сырсөзүн көрүү мүмкүн эмес."
+
+msgid "Reset password"
+msgstr "Сырсөздү алмаштыруу"
+
+msgid "Set password"
+msgstr "Сырсөз коюу"
+
+#, python-format
+msgid "Set password: %s"
+msgstr "Сырсөз коюу: %s"
+
+msgid "Run"
+msgstr "Аткаруу"
+
+#, python-format
+msgid "Search %(name)s"
+msgstr "%(name)s: издөө"
+
+msgid "See Profile"
+msgstr "Профиль"
+
+msgid "Select all objects on this page for an action"
+msgstr "Аракет үчүн бул барактагы бардык объекттерди тандоо"
+
+msgid "Select this object for an action - {}"
+msgstr "Аракет үчүн бул объектти тандоо - {}"
+
+msgid "Sidebar"
+msgstr "Каптал панель"
+
+msgid "Skip to main content"
+msgstr "Негизги мазмунга өтүү"
+
+msgid "String (unlimited)"
+msgstr "Сап (чектелбеген)"
+
+msgid "This action will <strong>enable</strong> password-based authentication for this user."
+msgstr "Бул аракет ушул колдонуучу үчүн сырсөз менен кирүүнү <strong>күйгүзөт</strong>."
+
+msgid "Toggle theme (current theme: auto)"
+msgstr "Теманы алмаштыруу (азыркы: авто)"
+
+msgid "Toggle theme (current theme: dark)"
+msgstr "Теманы алмаштыруу (азыркы: караңгы)"
+
+msgid "Toggle theme (current theme: light)"
+msgstr "Теманы алмаштыруу (азыркы: жарык)"
+
+#, python-format
+msgid "View selected %(model)s"
+msgstr "Тандалган %(model)s көрүү"
+
+msgid "Whether the user will be able to authenticate using a password or not. If disabled, they may still be able to authenticate using other backends, such as Single Sign-On or LDAP."
+msgstr "Колдонуучу сырсөз менен кире алабы. Өчүрүлсө да, SSO же LDAP сыяктуу башка жол менен кирүү мүмкүн болушу ыктымал."
+
+#, python-format
+msgid "Please submit at least %(num)d form."
+msgid_plural "Please submit at least %(num)d forms."
+msgstr[0] "Кеминде %(num)d форма жөнөтүңүз."
+
+#, python-format
+msgid "Please submit at most %(num)d form."
+msgid_plural "Please submit at most %(num)d forms."
+msgstr[0] "%(num)d формадан ашык жөнөтпөңүз."
+
+#, python-format
+msgid "This password is too short. It must contain at least %d character."
+msgid_plural "This password is too short. It must contain at least %d characters."
+msgstr[0] "Сырсөз өтө кыска. Анда кеминде %d белги болушу керек."
+
+msgid "entry"
+msgid_plural "entries"
+msgstr[0] "жазуу"
+
+#, python-format
+msgid "…and %(count)d more object."
+msgid_plural "…and %(count)d more objects."
+msgstr[0] "…жана дагы %(count)d объект."

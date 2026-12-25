@@ -3,6 +3,7 @@ from django.core.exceptions import ValidationError
 from django.core.validators import FileExtensionValidator, RegexValidator
 from django.db import models
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _, pgettext_lazy
 from tinymce.models import HTMLField
 
 LANG_SUFFIXES = ("ru", "ky", "en", "zh_hans")
@@ -10,15 +11,15 @@ LANG_SUFFIXES = ("ru", "ky", "en", "zh_hans")
 
 def max_10mb(f):
     if f.size > 10 * 1024 * 1024:
-        raise ValidationError("Файл больше 10 МБ.")
+        raise ValidationError(_("Файл больше 10 МБ."))
 
 
 IMAGE = {
     "blank": True,
     "validators": [max_10mb, FileExtensionValidator(["jpg", "jpeg", "png", "webp"])],
-    "help_text": "JPG, PNG или WebP до 10 МБ",
+    "help_text": _("JPG, PNG или WebP до 10 МБ"),
 }
-phone_validator = RegexValidator(r"^\+?[\d\s()\-]{7,25}$", "Введите телефон, например +996 700 123 456.")
+phone_validator = RegexValidator(r"^\+?[\d\s()\-]{7,25}$", _("Введите телефон, например +996 700 123 456."))
 
 
 class CleanBody(models.Model):
@@ -36,22 +37,22 @@ class CleanBody(models.Model):
 
 
 class Seo(models.Model):
-    seo_title = models.CharField("SEO-заголовок", max_length=200, blank=True)
-    seo_description = models.CharField("SEO-описание", max_length=300, blank=True)
+    seo_title = models.CharField(_("SEO-заголовок"), max_length=200, blank=True)
+    seo_description = models.CharField(_("SEO-описание"), max_length=300, blank=True)
 
     class Meta:
         abstract = True
 
 
 class Page(CleanBody, Seo):
-    slug = models.SlugField("Адрес", unique=True)
-    title = models.CharField("Заголовок", max_length=200)
-    lead = models.TextField("Вводный абзац", blank=True)
-    body = HTMLField("Текст", blank=True)
-    published = models.BooleanField("Опубликована", default=True)
+    slug = models.SlugField(pgettext_lazy("slug", "Адрес"), unique=True)
+    title = models.CharField(_("Заголовок"), max_length=200)
+    lead = models.TextField(_("Вводный абзац"), blank=True)
+    body = HTMLField(_("Текст"), blank=True)
+    published = models.BooleanField(_("Опубликована"), default=True)
 
     class Meta:
-        verbose_name, verbose_name_plural = "страница", "страницы"
+        verbose_name, verbose_name_plural = _("страница"), _("страницы")
 
     def __str__(self):
         return self.title
@@ -59,18 +60,18 @@ class Page(CleanBody, Seo):
 
 class Direction(CleanBody):
     ICONS = [
-        ("scale", "Весы"), ("graduation", "Обучение"), ("globe", "Глобус"), ("truck", "Доставка"),
-        ("card", "Платежи"), ("chart", "Аналитика"), ("shield", "Защита"), ("users", "Люди"),
+        ("scale", _("Весы")), ("graduation", _("Обучение")), ("globe", _("Глобус")), ("truck", _("Доставка")),
+        ("card", _("Платежи")), ("chart", _("Аналитика")), ("shield", _("Защита")), ("users", _("Люди")),
     ]
-    slug = models.SlugField("Адрес", unique=True)
-    title = models.CharField("Название", max_length=200)
-    summary = models.TextField("Коротко")
-    body = HTMLField("Текст", blank=True)
-    icon = models.CharField("Иконка", max_length=20, choices=ICONS, default="globe")
-    order = models.PositiveIntegerField("Порядок", default=0)
+    slug = models.SlugField(pgettext_lazy("slug", "Адрес"), unique=True)
+    title = models.CharField(_("Название"), max_length=200)
+    summary = models.TextField(_("Коротко"))
+    body = HTMLField(_("Текст"), blank=True)
+    icon = models.CharField(_("Иконка"), max_length=20, choices=ICONS, default="globe")
+    order = models.PositiveIntegerField(_("Порядок"), default=0)
 
     class Meta:
-        verbose_name, verbose_name_plural = "направление", "направления"
+        verbose_name, verbose_name_plural = _("направление"), _("направления")
         ordering = ["order", "id"]
 
     def __str__(self):
@@ -78,11 +79,11 @@ class Direction(CleanBody):
 
 
 class MemberCategory(models.Model):
-    slug = models.SlugField("Адрес", unique=True)
-    name = models.CharField("Название", max_length=120)
+    slug = models.SlugField(pgettext_lazy("slug", "Адрес"), unique=True)
+    name = models.CharField(_("Название"), max_length=120)
 
     class Meta:
-        verbose_name, verbose_name_plural = "категория участников", "категории участников"
+        verbose_name, verbose_name_plural = _("категория участников"), _("категории участников")
         ordering = ["id"]
 
     def __str__(self):
@@ -90,17 +91,17 @@ class MemberCategory(models.Model):
 
 
 class Member(models.Model):
-    slug = models.SlugField("Адрес", unique=True)
-    name = models.CharField("Компания", max_length=200)
-    logo = models.ImageField("Логотип", upload_to="members/", **IMAGE)
-    category = models.ForeignKey(MemberCategory, models.PROTECT, verbose_name="Категория", related_name="members")
-    description = models.TextField("Описание", blank=True)
-    website = models.URLField("Сайт", blank=True)
-    joined_at = models.DateField("Дата вступления", default=timezone.localdate)
-    published = models.BooleanField("Показывать на сайте", default=True)
+    slug = models.SlugField(pgettext_lazy("slug", "Адрес"), unique=True)
+    name = models.CharField(_("Компания"), max_length=200)
+    logo = models.ImageField(_("Логотип"), upload_to="members/", **IMAGE)
+    category = models.ForeignKey(MemberCategory, models.PROTECT, verbose_name=_("Категория"), related_name="members")
+    description = models.TextField(_("Описание"), blank=True)
+    website = models.URLField(_("Сайт"), blank=True)
+    joined_at = models.DateField(_("Дата вступления"), default=timezone.localdate)
+    published = models.BooleanField(_("Показывать на сайте"), default=True)
 
     class Meta:
-        verbose_name, verbose_name_plural = "участник", "участники"
+        verbose_name, verbose_name_plural = _("участник"), _("участники")
         ordering = ["name"]
 
     def __str__(self):
@@ -108,11 +109,11 @@ class Member(models.Model):
 
 
 class NewsCategory(models.Model):
-    slug = models.SlugField("Адрес", unique=True)
-    name = models.CharField("Название", max_length=120)
+    slug = models.SlugField(pgettext_lazy("slug", "Адрес"), unique=True)
+    name = models.CharField(_("Название"), max_length=120)
 
     class Meta:
-        verbose_name, verbose_name_plural = "рубрика новостей", "рубрики новостей"
+        verbose_name, verbose_name_plural = _("рубрика новостей"), _("рубрики новостей")
         ordering = ["id"]
 
     def __str__(self):
@@ -121,20 +122,20 @@ class NewsCategory(models.Model):
 
 class News(CleanBody, Seo):
     class Status(models.TextChoices):
-        DRAFT = "draft", "Черновик"
-        PUBLISHED = "published", "Опубликована"
+        DRAFT = "draft", _("Черновик")
+        PUBLISHED = "published", _("Опубликована")
 
-    slug = models.SlugField("Адрес", unique=True)
-    title = models.CharField("Заголовок", max_length=250)
-    summary = models.TextField("Анонс")
-    body = HTMLField("Текст", blank=True)
-    cover = models.ImageField("Обложка (16:10)", upload_to="news/", **IMAGE)
-    category = models.ForeignKey(NewsCategory, models.PROTECT, verbose_name="Рубрика", related_name="news")
-    status = models.CharField("Статус", max_length=10, choices=Status, default=Status.DRAFT)
-    published_at = models.DateTimeField("Дата публикации", default=timezone.now)
+    slug = models.SlugField(pgettext_lazy("slug", "Адрес"), unique=True)
+    title = models.CharField(_("Заголовок"), max_length=250)
+    summary = models.TextField(_("Анонс"))
+    body = HTMLField(_("Текст"), blank=True)
+    cover = models.ImageField(_("Обложка (16:10)"), upload_to="news/", **IMAGE)
+    category = models.ForeignKey(NewsCategory, models.PROTECT, verbose_name=_("Рубрика"), related_name="news")
+    status = models.CharField(_("Статус"), max_length=10, choices=Status, default=Status.DRAFT)
+    published_at = models.DateTimeField(_("Дата публикации"), default=timezone.now)
 
     class Meta:
-        verbose_name, verbose_name_plural = "новость", "новости"
+        verbose_name, verbose_name_plural = _("новость"), _("новости")
         ordering = ["-published_at"]
 
     def __str__(self):
@@ -142,19 +143,19 @@ class News(CleanBody, Seo):
 
 
 class Event(CleanBody):
-    slug = models.SlugField("Адрес", unique=True)
-    title = models.CharField("Название", max_length=250)
-    summary = models.TextField("Коротко", blank=True)
-    body = HTMLField("Программа и описание", blank=True)
-    cover = models.ImageField("Обложка (16:10)", upload_to="events/", **IMAGE)
-    starts_at = models.DateTimeField("Начало")
-    ends_at = models.DateTimeField("Окончание")
-    place = models.CharField("Место", max_length=250)
-    capacity = models.PositiveIntegerField("Количество мест", null=True, blank=True, help_text="Пусто: без ограничения")
-    registration_open = models.BooleanField("Регистрация открыта", default=True)
+    slug = models.SlugField(pgettext_lazy("slug", "Адрес"), unique=True)
+    title = models.CharField(_("Название"), max_length=250)
+    summary = models.TextField(_("Коротко"), blank=True)
+    body = HTMLField(_("Программа и описание"), blank=True)
+    cover = models.ImageField(_("Обложка (16:10)"), upload_to="events/", **IMAGE)
+    starts_at = models.DateTimeField(_("Начало"))
+    ends_at = models.DateTimeField(_("Окончание"))
+    place = models.CharField(_("Место"), max_length=250)
+    capacity = models.PositiveIntegerField(_("Количество мест"), null=True, blank=True, help_text=_("Пусто: без ограничения"))
+    registration_open = models.BooleanField(_("Регистрация открыта"), default=True)
 
     class Meta:
-        verbose_name, verbose_name_plural = "событие", "события"
+        verbose_name, verbose_name_plural = _("событие"), _("события")
         ordering = ["starts_at"]
 
     def __str__(self):
@@ -162,7 +163,7 @@ class Event(CleanBody):
 
     def clean(self):
         if self.starts_at and self.ends_at and self.ends_at < self.starts_at:
-            raise ValidationError({"ends_at": "Окончание раньше начала."})
+            raise ValidationError({"ends_at": _("Окончание раньше начала.")})
 
     @property
     def seats_left(self):
@@ -176,15 +177,15 @@ class Event(CleanBody):
 
 
 class EventRegistration(models.Model):
-    event = models.ForeignKey(Event, models.CASCADE, verbose_name="Событие", related_name="registrations")
-    name = models.CharField("Имя", max_length=150)
-    company = models.CharField("Компания", max_length=200, blank=True)
+    event = models.ForeignKey(Event, models.CASCADE, verbose_name=_("Событие"), related_name="registrations")
+    name = models.CharField(_("Имя"), max_length=150)
+    company = models.CharField(_("Компания"), max_length=200, blank=True)
     email = models.EmailField("Email")
-    phone = models.CharField("Телефон", max_length=30, validators=[phone_validator])
-    created_at = models.DateTimeField("Дата", auto_now_add=True)
+    phone = models.CharField(_("Телефон"), max_length=30, validators=[phone_validator])
+    created_at = models.DateTimeField(_("Дата"), auto_now_add=True)
 
     class Meta:
-        verbose_name, verbose_name_plural = "регистрация на событие", "регистрации на события"
+        verbose_name, verbose_name_plural = _("регистрация на событие"), _("регистрации на события")
         ordering = ["-created_at"]
         constraints = [models.UniqueConstraint(fields=["event", "email"], name="one_registration_per_email")]
 
@@ -194,25 +195,25 @@ class EventRegistration(models.Model):
 
 class Application(models.Model):
     class Status(models.TextChoices):
-        NEW = "new", "Новая"
-        IN_PROGRESS = "in_progress", "В работе"
-        ACCEPTED = "accepted", "Принята"
-        REJECTED = "rejected", "Отклонена"
+        NEW = "new", _("Новая")
+        IN_PROGRESS = "in_progress", _("В работе")
+        ACCEPTED = "accepted", _("Принята")
+        REJECTED = "rejected", _("Отклонена")
 
-    company = models.CharField("Компания", max_length=200)
-    tax_id = models.CharField("ИНН", max_length=14, validators=[RegexValidator(r"^\d{14}$", "ИНН состоит из 14 цифр.")])
-    contact_name = models.CharField("Контактное лицо", max_length=150)
+    company = models.CharField(_("Компания"), max_length=200)
+    tax_id = models.CharField(_("ИНН"), max_length=14, validators=[RegexValidator(r"^\d{14}$", _("ИНН состоит из 14 цифр."))])
+    contact_name = models.CharField(_("Контактное лицо"), max_length=150)
     email = models.EmailField("Email")
-    phone = models.CharField("Телефон", max_length=30, validators=[phone_validator])
-    website = models.URLField("Сайт", blank=True)
-    category = models.ForeignKey(MemberCategory, models.SET_NULL, verbose_name="Категория", null=True, blank=True)
-    message = models.TextField("Комментарий", blank=True, max_length=3000)
-    status = models.CharField("Статус", max_length=12, choices=Status, default=Status.NEW)
-    manager_comment = models.TextField("Комментарий менеджера", blank=True)
-    created_at = models.DateTimeField("Дата", auto_now_add=True)
+    phone = models.CharField(_("Телефон"), max_length=30, validators=[phone_validator])
+    website = models.URLField(_("Сайт"), blank=True)
+    category = models.ForeignKey(MemberCategory, models.SET_NULL, verbose_name=_("Категория"), null=True, blank=True)
+    message = models.TextField(_("Комментарий"), blank=True, max_length=3000)
+    status = models.CharField(_("Статус"), max_length=12, choices=Status, default=Status.NEW)
+    manager_comment = models.TextField(_("Комментарий менеджера"), blank=True)
+    created_at = models.DateTimeField(_("Дата"), auto_now_add=True)
 
     class Meta:
-        verbose_name, verbose_name_plural = "заявка на вступление", "заявки на вступление"
+        verbose_name, verbose_name_plural = _("заявка на вступление"), _("заявки на вступление")
         ordering = ["-created_at"]
 
     def __str__(self):
@@ -220,15 +221,15 @@ class Application(models.Model):
 
 
 class Message(models.Model):
-    name = models.CharField("Имя", max_length=150)
+    name = models.CharField(_("Имя"), max_length=150)
     email = models.EmailField("Email")
-    phone = models.CharField("Телефон", max_length=30, blank=True, validators=[phone_validator])
-    text = models.TextField("Сообщение", max_length=3000)
-    processed = models.BooleanField("Обработано", default=False)
-    created_at = models.DateTimeField("Дата", auto_now_add=True)
+    phone = models.CharField(_("Телефон"), max_length=30, blank=True, validators=[phone_validator])
+    text = models.TextField(_("Сообщение"), max_length=3000)
+    processed = models.BooleanField(_("Обработано"), default=False)
+    created_at = models.DateTimeField(_("Дата"), auto_now_add=True)
 
     class Meta:
-        verbose_name, verbose_name_plural = "сообщение", "сообщения"
+        verbose_name, verbose_name_plural = _("сообщение"), _("сообщения")
         ordering = ["-created_at"]
 
     def __str__(self):
@@ -236,15 +237,15 @@ class Message(models.Model):
 
 
 class Document(models.Model):
-    title = models.CharField("Название", max_length=200)
+    title = models.CharField(_("Название"), max_length=200)
     file = models.FileField(
-        "Файл", upload_to="documents/", help_text="PDF, DOC, DOCX, XLS или XLSX до 10 МБ",
+        _("Файл"), upload_to="documents/", help_text=_("PDF, DOC, DOCX, XLS или XLSX до 10 МБ"),
         validators=[max_10mb, FileExtensionValidator(["pdf", "doc", "docx", "xls", "xlsx"])],
     )
-    order = models.PositiveIntegerField("Порядок", default=0)
+    order = models.PositiveIntegerField(_("Порядок"), default=0)
 
     class Meta:
-        verbose_name, verbose_name_plural = "документ", "документы"
+        verbose_name, verbose_name_plural = _("документ"), _("документы")
         ordering = ["order", "id"]
 
     def __str__(self):
@@ -252,13 +253,13 @@ class Document(models.Model):
 
 
 class Leader(models.Model):
-    name = models.CharField("Имя и фамилия", max_length=150)
-    position = models.CharField("Должность", max_length=200)
-    photo = models.ImageField("Фото", upload_to="leaders/", **IMAGE)
-    order = models.PositiveIntegerField("Порядок", default=0)
+    name = models.CharField(_("Имя и фамилия"), max_length=150)
+    position = models.CharField(_("Должность"), max_length=200)
+    photo = models.ImageField(_("Фото"), upload_to="leaders/", **IMAGE)
+    order = models.PositiveIntegerField(_("Порядок"), default=0)
 
     class Meta:
-        verbose_name, verbose_name_plural = "руководитель", "руководство"
+        verbose_name, verbose_name_plural = _("руководитель"), _("руководство")
         ordering = ["order", "id"]
 
     def __str__(self):
@@ -266,26 +267,26 @@ class Leader(models.Model):
 
 
 class SiteSettings(models.Model):
-    org_name = models.CharField("Название ассоциации", max_length=200)
-    address = models.CharField("Адрес", max_length=250, blank=True)
-    work_hours = models.CharField("Часы работы", max_length=150, blank=True)
-    phone = models.CharField("Телефон", max_length=50, blank=True)
+    org_name = models.CharField(_("Название ассоциации"), max_length=200)
+    address = models.CharField(_("Адрес"), max_length=250, blank=True)
+    work_hours = models.CharField(_("Часы работы"), max_length=150, blank=True)
+    phone = models.CharField(_("Телефон"), max_length=50, blank=True)
     email = models.EmailField("Email", blank=True)
     telegram = models.URLField("Telegram", blank=True)
     instagram = models.URLField("Instagram", blank=True)
     facebook = models.URLField("Facebook", blank=True)
     linkedin = models.URLField("LinkedIn", blank=True)
-    latitude = models.FloatField("Широта", null=True, blank=True)
-    longitude = models.FloatField("Долгота", null=True, blank=True)
+    latitude = models.FloatField(_("Широта"), null=True, blank=True)
+    longitude = models.FloatField(_("Долгота"), null=True, blank=True)
     demo_notice = models.BooleanField(
-        "Плашка «демо-данные»", default=False, help_text="Снимите галочку, когда замените примеры на реальные данные"
+        _("Плашка «демо-данные»"), default=False, help_text=_("Снимите галочку, когда замените примеры на реальные данные")
     )
 
     class Meta:
-        verbose_name = verbose_name_plural = "настройки сайта"
+        verbose_name = verbose_name_plural = _("настройки сайта")
 
     def __str__(self):
-        return "Настройки сайта"
+        return str(_("Настройки сайта"))
 
     def save(self, *args, **kwargs):
         self.pk = 1
@@ -298,12 +299,12 @@ class SiteSettings(models.Model):
 
 class Stat(models.Model):
     settings = models.ForeignKey(SiteSettings, models.CASCADE, related_name="stats")
-    value = models.CharField("Цифра", max_length=20)
-    label = models.CharField("Подпись", max_length=100)
-    order = models.PositiveIntegerField("Порядок", default=0)
+    value = models.CharField(_("Цифра"), max_length=20)
+    label = models.CharField(_("Подпись"), max_length=100)
+    order = models.PositiveIntegerField(_("Порядок"), default=0)
 
     class Meta:
-        verbose_name, verbose_name_plural = "цифра на главной", "цифры на главной"
+        verbose_name, verbose_name_plural = _("цифра на главной"), _("цифры на главной")
         ordering = ["order", "id"]
 
     def __str__(self):

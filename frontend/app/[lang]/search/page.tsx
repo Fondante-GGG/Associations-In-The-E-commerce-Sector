@@ -21,7 +21,7 @@ export default async function SearchPage({ params, searchParams }: LangParams & 
         <form role="search" className="mt-8 max-w-2xl">
           <label htmlFor="q" className="mb-1.5 block text-[15px] font-medium">{p.label}</label>
           <div className="flex flex-col gap-2 sm:flex-row">
-            <input id="q" type="search" name="q" defaultValue={q} key={q} minLength={2} required aria-describedby="q-hint" className="min-h-13 w-full flex-1 rounded-btn border border-[#8795ae] bg-white px-4 text-base hover:border-brand" />
+            <input id="q" type="search" name="q" defaultValue={q} key={q} minLength={2} required aria-describedby="q-hint" className="min-h-13 w-full flex-1 rounded-field border border-[#7a959f] bg-white px-4 text-base hover:border-brand" />
             <button className="btn">{t.membersPage.find}</button>
           </div>
           <p id="q-hint" className="mt-1.5 text-[15px] text-muted">{p.hint}</p>

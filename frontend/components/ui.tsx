@@ -8,7 +8,7 @@ import type { Event, Member, News } from "@/lib/api";
 import { PAGE_SIZE } from "@/lib/api";
 import type { Dict, Lang } from "@/lib/i18n";
 import { date, dayMonth, time } from "@/lib/page";
-import { Cover, OrnamentBand } from "./art";
+import { Cover, SealScene } from "./art";
 import prose from "@/app/prose.module.scss";
 
 export const ICONS: Record<string, LucideIcon> = {
@@ -23,16 +23,16 @@ export const Html = ({ html, className = "" }: { html: string; className?: strin
 export function PageHead({ lang, t, title, lead, parent, children }: { lang: Lang; t: Dict; title: string; lead?: string; parent?: [string, string]; children?: ReactNode }) {
   return (
     <div className="relative overflow-hidden bg-mist">
-      <div className="wrap relative pb-14 pt-8 md:pb-20">
+      <SealScene className="absolute -right-24 -top-[104px] hidden w-[620px] lg:block xl:right-0" />
+      <div className="wrap relative pb-12 pt-6 md:pb-16">
         <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-x-2 text-[15px] text-muted">
           <Link href={`/${lang}`} className="inline-flex min-h-11 items-center hover:text-brand">{t.home}</Link>
           {parent && (<><ChevronRight size={16} aria-hidden="true" /><Link href={`/${lang}${parent[0]}`} className="inline-flex min-h-11 items-center hover:text-brand">{parent[1]}</Link></>)}
         </nav>
-        <h1 className="max-w-[22ch] wrap-break-word">{title}</h1>
-        {lead && <p className="mt-5 max-w-[60ch] text-[19px] text-muted">{lead}</p>}
+        <h1 className="max-w-[20ch] wrap-break-word lg:max-w-[min(20ch,58%)]">{title}</h1>
+        {lead && <p className="mt-5 max-w-[60ch] text-[19px] text-muted lg:max-w-[min(60ch,50%)]">{lead}</p>}
         {children}
       </div>
-      <OrnamentBand color="#bfd0ee" height={28} className="absolute bottom-0" />
     </div>
   );
 }
@@ -66,8 +66,8 @@ export function EventTicket({ e, lang, t, past }: { e: Event; lang: Lang; t: Dic
   const d = dayMonth(lang, e.starts_at);
   return (
     <article className="group relative flex overflow-hidden rounded-card border border-line bg-white transition-colors hover:border-brand">
-      <div className={`flex w-28 shrink-0 flex-col items-center justify-center border-r-2 border-dashed border-white px-2 py-6 text-center sm:w-36 ${past ? "bg-sky text-navy" : "bg-brand text-white"}`}>
-        <span className="text-[44px] font-bold leading-none tracking-tight sm:text-[56px]">{d.day}</span>
+      <div className={`flex w-28 shrink-0 flex-col items-center justify-center border-r-2 border-dashed border-white px-2 py-6 text-center sm:w-36 ${past ? "bg-sky text-navy" : "bg-brand text-gold"}`}>
+        <span className="font-display text-[44px] font-bold leading-none tracking-tight sm:text-[56px]">{d.day}</span>
         <span className="mt-1 text-[15px]">{d.month}</span>
       </div>
       <div className="flex min-w-0 flex-1 flex-col p-5 sm:p-7">
@@ -82,7 +82,7 @@ export function EventTicket({ e, lang, t, past }: { e: Event; lang: Lang; t: Dic
   );
 }
 
-const TONES = ["bg-brand text-white", "bg-kraft text-ink", "bg-navy text-white", "bg-sky text-navy"];
+const TONES = ["bg-brand text-white", "bg-gold text-ink", "bg-lake text-white", "bg-sky text-navy"];
 export function MemberLogo({ m, className = "size-14 text-[22px]" }: { m: Member; className?: string }) {
   if (m.logo)
     return <span className={`relative block shrink-0 ${className}`}><Image src={m.logo} alt="" fill sizes="160px" className="object-contain" /></span>;

@@ -31,7 +31,7 @@ export default async function Members({ params, searchParams }: LangParams & Que
           <label className="relative flex-1">
             <span className="sr-only">{p.searchLabel}</span>
             <Search size={20} aria-hidden="true" className="absolute left-4 top-1/2 -translate-y-1/2 text-muted" />
-            <input type="search" name="search" defaultValue={search} key={search} placeholder={p.searchLabel} className="min-h-13 w-full rounded-btn border border-[#8795ae] bg-white pl-12 pr-4 text-base placeholder:text-muted hover:border-brand" />
+            <input type="search" name="search" defaultValue={search} key={search} placeholder={p.searchLabel} className="min-h-13 w-full rounded-field border border-[#7a959f] bg-white pl-12 pr-4 text-base placeholder:text-muted hover:border-brand" />
           </label>
           <button className="btn">{p.find}</button>
         </form>

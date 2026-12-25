@@ -8,7 +8,7 @@ export const en: Dict = {
   nav: { about: "About", directions: "What we do", members: "Members", news: "News", events: "Events", contacts: "Contacts" },
   menu: "Menu", close: "Close", search: "Search", language: "Language", joinShort: "Join", join: "Become a member",
   hero: {
-    title: "Growing e-commerce together",
+    title: "Growing e‑commerce together",
     text: "We unite online shops, marketplaces, payment and logistics companies of Kyrgyzstan.",
     more: "What we do",
     from: "Bishkek", to: "Worldwide",

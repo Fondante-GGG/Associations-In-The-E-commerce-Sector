@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { HeroScene, ParcelPair } from "@/components/art";
+import { HeroScene, Sun } from "@/components/art";
 import { CoverImage, EventTicket, ICONS, MemberCard, SectionHead } from "@/components/ui";
 import { api, type Home, type News } from "@/lib/api";
 import type { Lang } from "@/lib/i18n";
@@ -19,26 +19,26 @@ export default async function HomePage({ params }: LangParams) {
   const [lead, ...rest] = data.news;
   return (
     <>
-      <section className="relative overflow-hidden bg-[#cfdff8] md:min-h-[min(760px,calc(100dvh-120px))]">
-        <HeroScene from={t.hero.from} to={t.hero.to} className="absolute inset-0 hidden size-full md:block" />
-        <div className="wrap relative pb-10 pt-12 md:pb-80 md:pt-20">
+      <section className="relative overflow-hidden bg-lake text-white lg:min-h-[min(52.8vw,calc(100dvh-70px))]">
+        <HeroScene className="absolute inset-0 hidden size-full lg:block" />
+        <div className="wrap relative pb-8 pt-12 lg:pb-80 lg:pt-20">
           <h1 className="max-w-[15ch]">{t.hero.title}</h1>
-          <p className="mt-6 max-w-[34ch] text-[19px] leading-normal text-ink lg:max-w-[40ch]">{t.hero.text}</p>
+          <p className="mt-6 max-w-[40ch] text-[19px] leading-normal">{t.hero.text}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href={`/${lang}/join`} className="btn">{t.join}</Link>
-            <Link href={`/${lang}/directions`} className="btn btn-line">{t.hero.more}</Link>
+            <Link href={`/${lang}/directions`} className="btn btn-ghost">{t.hero.more}</Link>
           </div>
         </div>
-        <HeroScene from={t.hero.from} to={t.hero.to} className="block h-72 w-full md:hidden" />
+        <HeroScene className="block h-72 w-full sm:h-96 lg:hidden" />
       </section>
 
       {data.stats.length > 0 && (
-        <section className="border-b border-line">
+        <section className="bg-brand text-white">
           <dl className="wrap grid grid-cols-2 gap-y-8 py-10 md:grid-cols-4 md:py-12">
             {data.stats.map((x) => (
               <div key={x.label} className="flex flex-col-reverse justify-end pr-4">
-                <dt className="text-base leading-snug text-muted">{x.label}</dt>
-                <dd className="text-[40px] font-bold leading-tight tracking-tight text-brand md:text-[56px]">{x.value}</dd>
+                <dt className="text-base leading-snug text-[#cfe3ea]">{x.label}</dt>
+                <dd className="font-display text-[38px] font-bold leading-tight tracking-tight text-gold md:text-[52px]">{x.value}</dd>
               </div>
             ))}
           </dl>
@@ -55,7 +55,7 @@ export default async function HomePage({ params }: LangParams) {
             const Icon = ICONS[d.icon] ?? ICONS.globe;
             return (
               <li key={d.slug} className="group relative flex gap-5 border-b border-line py-7 md:gap-7">
-                <Icon size={34} strokeWidth={1.6} className="mt-0.5 shrink-0 text-brand" aria-hidden="true" />
+                <span className="flex size-14 shrink-0 items-center justify-center rounded-full border-[3px] border-brand text-brand transition-colors group-hover:border-red group-hover:text-red"><Icon size={26} strokeWidth={1.8} aria-hidden="true" /></span>
                 <div className="min-w-0 flex-1">
                   <h3 className="text-[21px] group-hover:text-brand md:text-[23px]"><Link href={`/${lang}/directions/${d.slug}`} className="after:absolute after:inset-0">{d.title}</Link></h3>
                   <p className="mt-1.5 text-muted">{d.summary}</p>
@@ -109,16 +109,12 @@ export default async function HomePage({ params }: LangParams) {
         </section>
       )}
 
-      <section className="relative overflow-hidden bg-brand text-white">
-        <div className="wrap relative grid items-center md:grid-cols-[1.2fr_1fr]">
-          <div className="py-16 md:py-24">
-            <h2 className="text-[clamp(30px,3.6vw,46px)]">{h.ctaTitle}</h2>
-            <p className="mt-4 max-w-[46ch] text-[19px]">{h.ctaText}</p>
-            <Link href={`/${lang}/join`} className="btn btn-white mt-8">{h.ctaButton}</Link>
-          </div>
-          <svg aria-hidden="true" viewBox="0 0 420 400" className="-mb-px h-64 w-full self-end md:h-[400px]">
-            <ParcelPair x={262} y={388} scale={0.98} label={[t.hero.from, t.hero.to]} />
-          </svg>
+      <section className="relative overflow-hidden bg-red text-white">
+        <svg aria-hidden="true" viewBox="0 0 640 400" className="absolute bottom-0 right-0 hidden h-full md:block"><Sun x={400} y={330} r={165} /></svg>
+        <div className="wrap relative py-16 md:py-24">
+          <h2 className="max-w-[18ch] text-[clamp(30px,3.4vw,44px)] md:max-w-[min(18ch,55%)]">{h.ctaTitle}</h2>
+          <p className="mt-4 max-w-[46ch] text-[19px] md:max-w-[min(46ch,48%)]">{h.ctaText}</p>
+          <Link href={`/${lang}/join`} className="btn btn-gold mt-8">{h.ctaButton}</Link>
         </div>
       </section>
     </>

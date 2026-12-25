@@ -29,7 +29,7 @@ export default async function About({ params }: LangParams) {
               {leaders.map((l) => (
                 <li key={l.position + l.name}>
                   <div className="relative flex aspect-[4/3] items-end justify-center overflow-hidden rounded-photo bg-sky">
-                    {l.photo ? <Image src={l.photo} alt="" fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" /> : <UserRound size={150} strokeWidth={0.8} fill="#9db7e6" className="-mb-3 text-[#9db7e6]" aria-hidden="true" />}
+                    {l.photo ? <Image src={l.photo} alt="" fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" /> : <UserRound size={150} strokeWidth={0.8} fill="#8fbccd" className="-mb-3 text-[#8fbccd]" aria-hidden="true" />}
                   </div>
                   <h3 className="mt-4">{l.name}</h3><p className="text-muted">{l.position}</p>
                 </li>
@@ -45,7 +45,7 @@ export default async function About({ params }: LangParams) {
             {docs.map((d) => (
               <li key={d.file}>
                 <a href={d.file} download className="group flex min-h-16 items-center gap-4 border-b border-line py-4 hover:text-brand">
-                  <span className="flex h-11 w-14 shrink-0 items-center justify-center rounded-btn bg-sky text-[14px] font-bold uppercase text-navy">{d.file.split(".").pop()}</span>
+                  <span className="flex h-11 w-14 shrink-0 items-center justify-center rounded-field bg-sky text-[14px] font-bold uppercase text-navy">{d.file.split(".").pop()}</span>
                   <span className="min-w-0 flex-1 font-medium">{d.title}<span className="block text-[15px] font-normal text-muted">{Math.max(1, Math.round(d.size / 1024))} KB</span></span>
                   <Download size={22} aria-hidden="true" className="shrink-0 text-brand" /><span className="sr-only">{t.aboutPage.download}</span>
                 </a>

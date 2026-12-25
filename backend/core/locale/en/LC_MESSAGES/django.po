@@ -1,0 +1,374 @@
+msgid ""
+msgstr ""
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "JPG, PNG или WebP до 10 МБ"
+msgstr "JPG, PNG or WebP, up to 10 MB"
+
+msgid "PDF, DOC, DOCX, XLS или XLSX до 10 МБ"
+msgstr "PDF, DOC, DOCX, XLS or XLSX, up to 10 MB"
+
+msgid "SEO-заголовок"
+msgstr "SEO title"
+
+msgid "SEO-описание"
+msgstr "SEO description"
+
+msgid "Абзац=p; Заголовок=h2; Подзаголовок=h3; Цитата=blockquote"
+msgstr "Paragraph=p; Heading=h2; Subheading=h3; Quote=blockquote"
+
+msgid "Админка ассоциации"
+msgstr "Association admin"
+
+msgctxt "slug"
+msgid "Адрес"
+msgstr "URL address"
+
+msgid "Адрес"
+msgstr "Address"
+
+msgid "Аналитика"
+msgstr "Analytics"
+
+msgid "Анонс"
+msgstr "Summary"
+
+msgid "Ассоциация"
+msgstr "Association"
+
+msgid "Ассоциация ЭК"
+msgstr "E-Commerce Assoc."
+
+msgid "Ассоциация электронной коммерции Кыргызстана"
+msgstr "E-Commerce Association of Kyrgyzstan"
+
+msgid "В работе"
+msgstr "In progress"
+
+msgid "Введите телефон, например +996 700 123 456."
+msgstr "Enter a phone number, for example +996 700 123 456."
+
+msgid "Вводный абзац"
+msgstr "Lead paragraph"
+
+msgid "Весы"
+msgstr "Scales"
+
+msgid "Вход в панель управления сайтом"
+msgstr "Sign in to the site admin"
+
+msgid "Выгрузить выбранное в Excel"
+msgstr "Export selected to Excel"
+
+msgid "Глобус"
+msgstr "Globe"
+
+msgid "Дата"
+msgstr "Date"
+
+msgid "Дата вступления"
+msgstr "Joined on"
+
+msgid "Дата публикации"
+msgstr "Publication date"
+
+msgid "Долгота"
+msgstr "Longitude"
+
+msgid "Должность"
+msgstr "Position"
+
+msgid "Доставка"
+msgstr "Delivery"
+
+msgid "Заголовок"
+msgstr "Title"
+
+msgid "Записалось"
+msgstr "Registered"
+
+msgid "Защита"
+msgstr "Protection"
+
+msgid "Заявка"
+msgstr "Application"
+
+msgid "ИНН"
+msgstr "Tax ID (INN)"
+
+msgid "ИНН состоит из 14 цифр."
+msgstr "The tax ID must have 14 digits."
+
+msgid "Иконка"
+msgstr "Icon"
+
+msgid "Имя"
+msgstr "Name"
+
+msgid "Имя и фамилия"
+msgstr "Full name"
+
+msgid "Категория"
+msgstr "Category"
+
+msgid "Количество мест"
+msgstr "Number of seats"
+
+msgid "Комментарий"
+msgstr "Comment"
+
+msgid "Комментарий менеджера"
+msgstr "Manager's comment"
+
+msgid "Компания"
+msgstr "Company"
+
+msgid "Контактное лицо"
+msgstr "Contact person"
+
+msgid "Коротко"
+msgstr "Summary"
+
+msgid "Логотип"
+msgstr "Logo"
+
+msgid "Люди"
+msgstr "People"
+
+msgid "Место"
+msgstr "Venue"
+
+msgid "Название"
+msgstr "Name"
+
+msgid "Название ассоциации"
+msgstr "Association name"
+
+msgid "Настройки сайта"
+msgstr "Site settings"
+
+msgid "Начало"
+msgstr "Starts"
+
+msgid "Новая"
+msgstr "New"
+
+msgid "Новые заявки"
+msgstr "New applications"
+
+msgid "Обложка"
+msgstr "Cover"
+
+msgid "Обложка (16:10)"
+msgstr "Cover (16:10)"
+
+msgid "Обработано"
+msgstr "Processed"
+
+msgid "Обработка"
+msgstr "Processing"
+
+msgid "Обучение"
+msgstr "Education"
+
+msgid "Окончание"
+msgstr "Ends"
+
+msgid "Окончание раньше начала."
+msgstr "The end is earlier than the start."
+
+msgid "Описание"
+msgstr "Description"
+
+msgid "Опубликована"
+msgstr "Published"
+
+msgid "Основное"
+msgstr "General"
+
+msgid "Отклонена"
+msgstr "Rejected"
+
+msgid "Открыть сайт"
+msgstr "Open site"
+
+msgid "Платежи"
+msgstr "Payments"
+
+msgid "Плашка «демо-данные»"
+msgstr "“Demo data” banner"
+
+msgid "Подпись"
+msgstr "Label"
+
+msgid "Показывать на сайте"
+msgstr "Show on site"
+
+msgid "Порядок"
+msgstr "Order"
+
+msgid "Принята"
+msgstr "Accepted"
+
+msgid "Программа и описание"
+msgstr "Programme and description"
+
+msgid "Пусто: без ограничения"
+msgstr "Leave empty for no limit"
+
+msgid "Регистрация открыта"
+msgstr "Registration open"
+
+msgid "Рубрика"
+msgstr "Category"
+
+msgid "Сайт"
+msgstr "Website"
+
+msgid "Снимите галочку, когда замените примеры на реальные данные"
+msgstr "Untick this once the examples are replaced with real data"
+
+msgid "Событие"
+msgstr "Event"
+
+msgid "Сообщение"
+msgstr "Message"
+
+msgid "Статус"
+msgstr "Status"
+
+msgid "Текст"
+msgstr "Text"
+
+msgid "Телефон"
+msgstr "Phone"
+
+msgid "Файл"
+msgstr "File"
+
+msgid "Файл больше 10 МБ."
+msgstr "The file is larger than 10 MB."
+
+msgid "Фото"
+msgstr "Photo"
+
+msgid "Цифра"
+msgstr "Figure"
+
+msgid "Часы работы"
+msgstr "Working hours"
+
+msgid "Черновик"
+msgstr "Draft"
+
+msgid "Широта"
+msgstr "Latitude"
+
+msgid "документ"
+msgstr "document"
+
+msgid "документы"
+msgstr "documents"
+
+msgid "заявка на вступление"
+msgstr "membership application"
+
+msgid "заявки на вступление"
+msgstr "membership applications"
+
+msgid "категории участников"
+msgstr "member categories"
+
+msgid "категория участников"
+msgstr "member category"
+
+msgid "направление"
+msgstr "focus area"
+
+msgid "направления"
+msgstr "focus areas"
+
+msgid "настройки сайта"
+msgstr "site settings"
+
+msgid "нет"
+msgstr "none"
+
+msgid "новости"
+msgstr "news"
+
+msgid "новость"
+msgstr "news item"
+
+msgid "регистрации на события"
+msgstr "event registrations"
+
+msgid "регистрация на событие"
+msgstr "event registration"
+
+msgid "рубрика новостей"
+msgstr "news category"
+
+msgid "рубрики новостей"
+msgstr "news categories"
+
+msgid "руководитель"
+msgstr "leader"
+
+msgid "руководство"
+msgstr "leadership"
+
+msgid "событие"
+msgstr "event"
+
+msgid "события"
+msgstr "events"
+
+msgid "сообщение"
+msgstr "message"
+
+msgid "сообщения"
+msgstr "messages"
+
+msgid "страница"
+msgstr "page"
+
+msgid "страницы"
+msgstr "pages"
+
+msgid "участник"
+msgstr "member"
+
+msgid "участники"
+msgstr "members"
+
+msgid "цифра на главной"
+msgstr "homepage figure"
+
+msgid "цифры на главной"
+msgstr "homepage figures"
+
+msgid "добавление"
+msgstr "add"
+
+msgid "изменение"
+msgstr "change"
+
+msgid "удаление"
+msgstr "delete"
+
+msgid "просмотр"
+msgstr "view"
+
+msgid "Редактор"
+msgstr "Editor"
+
+msgid "Менеджер"
+msgstr "Manager"
+
+msgid "Администратор"
+msgstr "Administrator"

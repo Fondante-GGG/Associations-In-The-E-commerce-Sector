@@ -1,8 +1,11 @@
 from django.contrib import admin
 from django.contrib.admin.models import LogEntry
+from django.contrib.auth.admin import GroupAdmin, UserAdmin
+from django.contrib.auth.models import Group, User
 from django.http import HttpResponse
 from django.utils import timezone
 from django.utils.html import format_html
+from django.utils.translation import gettext, gettext_lazy as _
 from openpyxl import Workbook
 
 from . import models as m
@@ -10,7 +13,7 @@ from . import models as m
 LANG_TABS = [("ru", "Русский"), ("ky", "Кыргызча"), ("en", "English"), ("zh_hans", "中文")]
 
 
-@admin.action(description="Выгрузить выбранное в Excel", permissions=["view"])
+@admin.action(description=_("Выгрузить выбранное в Excel"), permissions=["view"])
 def export_xlsx(modeladmin, request, queryset):
     fields = [f for f in modeladmin.model._meta.fields if f.name != "id"]
     book = Workbook()
@@ -43,14 +46,14 @@ class LangTabsAdmin(admin.ModelAdmin):
 
     def get_fieldsets(self, request, obj=None):
         tabs = [(name, {"fields": [f"{f}_{code}" for f in self.translated]}) for code, name in LANG_TABS]
-        return [("Основное", {"fields": self.main}), *tabs] if self.main else tabs
+        return [(_("Основное"), {"fields": self.main}), *tabs] if self.main else tabs
 
 
 def thumb(field, label):
     @admin.display(description=label)
     def show(self, obj):
         f = getattr(obj, field)
-        return format_html('<img src="{}" style="height:40px;border-radius:4px" alt="">', f.url) if f else "нет"
+        return format_html('<img src="{}" style="height:40px;border-radius:4px" alt="">', f.url) if f else _("нет")
 
     return show
 
@@ -86,7 +89,7 @@ class MemberAdmin(LangTabsAdmin):
     list_editable = ("published",)
     search_fields = ("name", "description_ru")
     prepopulated_fields = {"slug": ("name",)}
-    logo_preview = thumb("logo", "Логотип")
+    logo_preview = thumb("logo", _("Логотип"))
 
 
 @admin.register(m.News)
@@ -98,7 +101,7 @@ class NewsAdmin(LangTabsAdmin):
     search_fields = ("title_ru", "title_ky", "title_en", "title_zh_hans")
     prepopulated_fields = {"slug": ("title_ru",)}
     date_hierarchy = "published_at"
-    cover_preview = thumb("cover", "Обложка")
+    cover_preview = thumb("cover", _("Обложка"))
 
 
 @admin.register(m.Event)
@@ -110,7 +113,7 @@ class EventAdmin(LangTabsAdmin):
     search_fields = ("title_ru",)
     prepopulated_fields = {"slug": ("title_ru",)}
 
-    @admin.display(description="Записалось")
+    @admin.display(description=_("Записалось"))
     def registered(self, obj):
         return f"{obj.registrations.count()} / {obj.capacity or '∞'}"
 
@@ -130,12 +133,12 @@ class ApplicationAdmin(admin.ModelAdmin):
     search_fields = ("company", "tax_id", "contact_name", "email", "phone")
     readonly_fields = ("created_at",)
     fieldsets = (
-        ("Обработка", {"fields": ("status", "manager_comment", "created_at")}),
-        ("Заявка", {"fields": ("company", "tax_id", "category", "website", "contact_name", "email", "phone", "message")}),
+        (_("Обработка"), {"fields": ("status", "manager_comment", "created_at")}),
+        (_("Заявка"), {"fields": ("company", "tax_id", "category", "website", "contact_name", "email", "phone", "message")}),
     )
     actions = [export_xlsx]
 
-    @admin.display(description="Статус", ordering="status")
+    @admin.display(description=_("Статус"), ordering="status")
     def status_badge(self, obj):
         return format_html('<span class="st st-{}">{}</span>', obj.status, obj.get_status_display())
 
@@ -166,7 +169,7 @@ class LeaderAdmin(LangTabsAdmin):
 class StatInline(admin.TabularInline):
     model = m.Stat
     extra = 0
-    fields = ("value", *(f"label_{code}" for code, _ in LANG_TABS), "order")
+    fields = ("value", *(f"label_{code}" for code, name in LANG_TABS), "order")
 
 
 @admin.register(m.SiteSettings)
@@ -191,3 +194,44 @@ class LogAdmin(admin.ModelAdmin):
         return False
 
     has_change_permission = has_delete_permission = lambda self, request, obj=None: False
+
+
+PERMISSIONS = {"add": _("добавление"), "change": _("изменение"), "delete": _("удаление"), "view": _("просмотр")}
+
+
+def permission_label(p):
+    return f"{p.content_type.name}: {PERMISSIONS.get(p.codename.split('_')[0], p.name)}"
+
+
+class RoleFilter(admin.RelatedFieldListFilter):
+    def field_choices(self, field, request, model_admin):
+        return [(pk, gettext(name)) for pk, name in super().field_choices(field, request, model_admin)]
+
+
+class TranslatedChoices:
+    """Права и роли хранятся в базе одним текстом, поэтому переводим их при показе."""
+
+    def formfield_for_manytomany(self, db_field, request=None, **kwargs):
+        field = super().formfield_for_manytomany(db_field, request, **kwargs)
+        if db_field.name in ("permissions", "user_permissions"):
+            field.label_from_instance = permission_label
+        elif db_field.name == "groups":
+            field.label_from_instance = lambda group: gettext(group.name)
+        return field
+
+
+admin.site.unregister([User, Group])
+
+
+@admin.register(User)
+class SiteUserAdmin(TranslatedChoices, UserAdmin):
+    list_filter = ("is_staff", "is_superuser", "is_active", ("groups", RoleFilter))
+
+
+@admin.register(Group)
+class SiteGroupAdmin(TranslatedChoices, GroupAdmin):
+    list_display = ("title",)
+
+    @admin.display(description=_("Название"), ordering="name")
+    def title(self, obj):
+        return gettext(obj.name)

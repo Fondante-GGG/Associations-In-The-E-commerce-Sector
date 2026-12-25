@@ -50,5 +50,6 @@ docker compose exec -T -u root backend tar xz -C /app/media < backups/media-ДА
 | --- | --- |
 | Тексты интерфейса | `frontend/lib/dict/{ru,ky,en,zh}.ts` |
 | Цвета и размеры | `frontend/app/globals.css` |
-| Иллюстрации, орнамент, временный логотип | `frontend/components/art.tsx` |
+| Логотип | `frontend/public/logo.png`, `frontend/app/icon.png`, `frontend/app/apple-icon.png`, `backend/static/admin/logo.png` |
+| Иллюстрации | `frontend/components/art.tsx` |
 | Контент | админка, см. [инструкцию редактора](docs/editor.md) |

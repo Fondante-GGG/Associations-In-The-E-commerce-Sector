@@ -1,0 +1,474 @@
+msgid ""
+msgstr ""
+"Language: zh_Hans\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "JPG, PNG или WebP до 10 МБ"
+msgstr "JPG、PNG 或 WebP，不超过 10 MB"
+
+msgid "PDF, DOC, DOCX, XLS или XLSX до 10 МБ"
+msgstr "PDF、DOC、DOCX、XLS 或 XLSX，不超过 10 MB"
+
+msgid "SEO-заголовок"
+msgstr "SEO 标题"
+
+msgid "SEO-описание"
+msgstr "SEO 描述"
+
+msgid "Абзац=p; Заголовок=h2; Подзаголовок=h3; Цитата=blockquote"
+msgstr "段落=p; 标题=h2; 副标题=h3; 引用=blockquote"
+
+msgid "Админка ассоциации"
+msgstr "协会管理后台"
+
+msgctxt "slug"
+msgid "Адрес"
+msgstr "网址"
+
+msgid "Адрес"
+msgstr "地址"
+
+msgid "Аналитика"
+msgstr "数据分析"
+
+msgid "Анонс"
+msgstr "摘要"
+
+msgid "Ассоциация"
+msgstr "协会"
+
+msgid "Ассоциация ЭК"
+msgstr "电商协会"
+
+msgid "Ассоциация электронной коммерции Кыргызстана"
+msgstr "吉尔吉斯斯坦电子商务协会"
+
+msgid "В работе"
+msgstr "处理中"
+
+msgid "Введите телефон, например +996 700 123 456."
+msgstr "请输入电话号码，例如 +996 700 123 456。"
+
+msgid "Вводный абзац"
+msgstr "导语"
+
+msgid "Весы"
+msgstr "天平"
+
+msgid "Вход в панель управления сайтом"
+msgstr "登录网站管理后台"
+
+msgid "Выгрузить выбранное в Excel"
+msgstr "将所选项导出到 Excel"
+
+msgid "Глобус"
+msgstr "地球"
+
+msgid "Дата"
+msgstr "日期"
+
+msgid "Дата вступления"
+msgstr "入会日期"
+
+msgid "Дата публикации"
+msgstr "发布日期"
+
+msgid "Долгота"
+msgstr "经度"
+
+msgid "Должность"
+msgstr "职务"
+
+msgid "Доставка"
+msgstr "配送"
+
+msgid "Заголовок"
+msgstr "标题"
+
+msgid "Записалось"
+msgstr "已报名"
+
+msgid "Защита"
+msgstr "保护"
+
+msgid "Заявка"
+msgstr "申请"
+
+msgid "ИНН"
+msgstr "税号 (INN)"
+
+msgid "ИНН состоит из 14 цифр."
+msgstr "税号应为 14 位数字。"
+
+msgid "Иконка"
+msgstr "图标"
+
+msgid "Имя"
+msgstr "姓名"
+
+msgid "Имя и фамилия"
+msgstr "姓名"
+
+msgid "Категория"
+msgstr "类别"
+
+msgid "Количество мест"
+msgstr "名额"
+
+msgid "Комментарий"
+msgstr "备注"
+
+msgid "Комментарий менеджера"
+msgstr "管理员备注"
+
+msgid "Компания"
+msgstr "公司"
+
+msgid "Контактное лицо"
+msgstr "联系人"
+
+msgid "Коротко"
+msgstr "简介"
+
+msgid "Логотип"
+msgstr "标志"
+
+msgid "Люди"
+msgstr "人员"
+
+msgid "Место"
+msgstr "地点"
+
+msgid "Название"
+msgstr "名称"
+
+msgid "Название ассоциации"
+msgstr "协会名称"
+
+msgid "Настройки сайта"
+msgstr "网站设置"
+
+msgid "Начало"
+msgstr "开始时间"
+
+msgid "Новая"
+msgstr "新申请"
+
+msgid "Новые заявки"
+msgstr "新申请"
+
+msgid "Обложка"
+msgstr "封面"
+
+msgid "Обложка (16:10)"
+msgstr "封面 (16:10)"
+
+msgid "Обработано"
+msgstr "已处理"
+
+msgid "Обработка"
+msgstr "处理"
+
+msgid "Обучение"
+msgstr "培训"
+
+msgid "Окончание"
+msgstr "结束时间"
+
+msgid "Окончание раньше начала."
+msgstr "结束时间早于开始时间。"
+
+msgid "Описание"
+msgstr "描述"
+
+msgid "Опубликована"
+msgstr "已发布"
+
+msgid "Основное"
+msgstr "基本信息"
+
+msgid "Отклонена"
+msgstr "已拒绝"
+
+msgid "Открыть сайт"
+msgstr "打开网站"
+
+msgid "Платежи"
+msgstr "支付"
+
+msgid "Плашка «демо-данные»"
+msgstr "“演示数据”提示条"
+
+msgid "Подпись"
+msgstr "说明文字"
+
+msgid "Показывать на сайте"
+msgstr "在网站上显示"
+
+msgid "Порядок"
+msgstr "排序"
+
+msgid "Принята"
+msgstr "已通过"
+
+msgid "Программа и описание"
+msgstr "日程与介绍"
+
+msgid "Пусто: без ограничения"
+msgstr "留空表示不限"
+
+msgid "Регистрация открыта"
+msgstr "开放报名"
+
+msgid "Рубрика"
+msgstr "栏目"
+
+msgid "Сайт"
+msgstr "网站"
+
+msgid "Снимите галочку, когда замените примеры на реальные данные"
+msgstr "将示例替换为真实数据后，请取消勾选"
+
+msgid "Событие"
+msgstr "活动"
+
+msgid "Сообщение"
+msgstr "留言"
+
+msgid "Статус"
+msgstr "状态"
+
+msgid "Текст"
+msgstr "正文"
+
+msgid "Телефон"
+msgstr "电话"
+
+msgid "Файл"
+msgstr "文件"
+
+msgid "Файл больше 10 МБ."
+msgstr "文件超过 10 MB。"
+
+msgid "Фото"
+msgstr "照片"
+
+msgid "Цифра"
+msgstr "数字"
+
+msgid "Часы работы"
+msgstr "工作时间"
+
+msgid "Черновик"
+msgstr "草稿"
+
+msgid "Широта"
+msgstr "纬度"
+
+msgid "документ"
+msgstr "文件"
+
+msgid "документы"
+msgstr "文件"
+
+msgid "заявка на вступление"
+msgstr "入会申请"
+
+msgid "заявки на вступление"
+msgstr "入会申请"
+
+msgid "категории участников"
+msgstr "会员类别"
+
+msgid "категория участников"
+msgstr "会员类别"
+
+msgid "направление"
+msgstr "工作方向"
+
+msgid "направления"
+msgstr "工作方向"
+
+msgid "настройки сайта"
+msgstr "网站设置"
+
+msgid "нет"
+msgstr "无"
+
+msgid "новости"
+msgstr "新闻"
+
+msgid "новость"
+msgstr "新闻"
+
+msgid "регистрации на события"
+msgstr "活动报名"
+
+msgid "регистрация на событие"
+msgstr "活动报名"
+
+msgid "рубрика новостей"
+msgstr "新闻栏目"
+
+msgid "рубрики новостей"
+msgstr "新闻栏目"
+
+msgid "руководитель"
+msgstr "负责人"
+
+msgid "руководство"
+msgstr "领导层"
+
+msgid "событие"
+msgstr "活动"
+
+msgid "события"
+msgstr "活动"
+
+msgid "сообщение"
+msgstr "留言"
+
+msgid "сообщения"
+msgstr "留言"
+
+msgid "страница"
+msgstr "页面"
+
+msgid "страницы"
+msgstr "页面"
+
+msgid "участник"
+msgstr "会员"
+
+msgid "участники"
+msgstr "会员"
+
+msgid "цифра на главной"
+msgstr "首页数字"
+
+msgid "цифры на главной"
+msgstr "首页数字"
+
+msgid "добавление"
+msgstr "添加"
+
+msgid "изменение"
+msgstr "修改"
+
+msgid "удаление"
+msgstr "删除"
+
+msgid "просмотр"
+msgstr "查看"
+
+msgid "Редактор"
+msgstr "编辑"
+
+msgid "Менеджер"
+msgstr "经理"
+
+msgid "Администратор"
+msgstr "管理员"
+
+#, python-format
+msgid "%(timesince)s ago"
+msgstr "%(timesince)s前"
+
+msgid "Auto"
+msgstr "自动"
+
+msgid "Choose language"
+msgstr "选择语言"
+
+msgid "Collapsible"
+msgstr "可折叠"
+
+msgid "Color Scheme"
+msgstr "配色方案"
+
+msgid "Customise"
+msgstr "自定义"
+
+msgid "Dark"
+msgstr "深色"
+
+msgid "Light"
+msgstr "浅色"
+
+msgid "Theme"
+msgstr "主题"
+
+msgid "Date hierarchy"
+msgstr "按日期浏览"
+
+msgid "Default form layout"
+msgstr "默认表单布局"
+
+msgid "Form layout"
+msgstr "表单布局"
+
+msgid "Go"
+msgstr "执行"
+
+msgid "Horizontal tabs"
+msgstr "水平标签页"
+
+msgid "Vertical tabs"
+msgstr "垂直标签页"
+
+msgid "Single"
+msgstr "单页"
+
+msgid "Import"
+msgstr "导入"
+
+msgid "Export"
+msgstr "导出"
+
+msgid "Main navigation"
+msgstr "主导航"
+
+msgid "Menu"
+msgstr "菜单"
+
+msgid "Next"
+msgstr "下一页"
+
+msgid "Previous"
+msgstr "上一页"
+
+msgid "New"
+msgstr "新建"
+
+msgid "General"
+msgstr "常规"
+
+msgid "Logout"
+msgstr "退出"
+
+msgid "- Select an option -"
+msgstr "- 请选择 -"
+
+#, python-format
+msgid "Filter by %(field_name)s"
+msgstr "按 %(field_name)s 筛选"
+
+#, python-format
+msgid "No %s matches the given query."
+msgstr "没有符合查询条件的 %s。"
+
+#, python-format
+msgid "The app \"%s\" could not be found."
+msgstr "找不到应用“%s”。"
+
+#, python-format
+msgid "“%(value)s” is not a valid binary value."
+msgstr "“%(value)s”不是有效的二进制值。"
+
+#, python-format
+msgid "…and %(count)d more object."
+msgid_plural "…and %(count)d more objects."
+msgstr[0] "……以及另外 %(count)d 个对象。"

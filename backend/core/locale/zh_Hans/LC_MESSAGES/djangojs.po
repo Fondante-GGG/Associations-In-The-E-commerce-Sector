@@ -1,0 +1,57 @@
+msgid ""
+msgstr ""
+"Language: zh_Hans\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#, python-format
+msgid "Yesterday (%(date)s)"
+msgstr "昨天 (%(date)s)"
+
+#, python-format
+msgid "Today (%(date)s)"
+msgstr "今天 (%(date)s)"
+
+#, python-format
+msgid "Tomorrow (%(date)s)"
+msgstr "明天 (%(date)s)"
+
+#, python-format
+msgid "%s (today)"
+msgstr "%s（今天）"
+
+#, python-format
+msgid "%s (current selection)"
+msgstr "%s（当前选择）"
+
+#, python-format
+msgid "%s (today, current selection)"
+msgstr "%s（今天，当前选择）"
+
+#, python-format
+msgid "%(month)s %(day)s, %(year)s"
+msgstr "%(year)s年%(month)s%(day)s日"
+
+#, python-format
+msgid "Next (%(month)s %(year)s)"
+msgstr "下个月 (%(year)s年%(month)s)"
+
+#, python-format
+msgid "Previous (%(month)s %(year)s)"
+msgstr "上个月 (%(year)s年%(month)s)"
+
+msgid "server"
+msgstr "服务器"
+
+#, python-format
+msgid "Note: Enter times in the %(timezone)s timezone. (You are %(offset)s hour ahead.)"
+msgstr "注意：请按 %(timezone)s 时区输入时间。（您早 %(offset)s 小时。）"
+
+#, python-format
+msgid "Note: Enter times in the %(timezone)s timezone. (You are %(offset)s hour behind.)"
+msgstr "注意：请按 %(timezone)s 时区输入时间。（您晚 %(offset)s 小时。）"
+
+msgid "You have selected an action, and you haven’t made any changes on individual fields. You’re probably looking for the Run button rather than the Save button."
+msgstr "您已选择一个操作，但没有修改任何字段。您可能需要点击“执行”按钮，而不是“保存”按钮。"

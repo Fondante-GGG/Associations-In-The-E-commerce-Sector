@@ -84,7 +84,7 @@ export function Form({ kind, endpoint, fields, lang, t }: { kind: Kind; endpoint
       </div>
     );
 
-  const input = "min-h-12 w-full rounded-btn border border-[#8795ae] bg-white px-4 py-2.5 text-base hover:border-brand focus:border-brand aria-invalid:border-danger aria-invalid:bg-[#fdf3f2]";
+  const input = "min-h-12 w-full rounded-field border border-[#7a959f] bg-white px-4 py-2.5 text-base hover:border-brand focus:border-brand aria-invalid:border-danger aria-invalid:bg-[#fdf1f2]";
   return (
     <form ref={form} onSubmit={submit} noValidate className="grid gap-x-6 gap-y-5 sm:grid-cols-2">
       {fields.map(({ name, required, options }) => {

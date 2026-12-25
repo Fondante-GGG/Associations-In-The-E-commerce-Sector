@@ -1,6 +1,7 @@
 from datetime import timedelta
 from io import BytesIO
 
+from django.apps import apps
 from django.contrib.auth.models import Group, User
 from django.core.cache import cache
 from django.core.management import call_command
@@ -117,3 +118,33 @@ class RoleTests(Base):
         r = self.client.post("/admin/core/application/", {"action": "export_xlsx", "_selected_action": [a.pk]})
         cell = load_workbook(BytesIO(r.content)).active["A2"]
         self.assertEqual((cell.value, cell.data_type), ("=1+1", "s"))
+
+
+class AdminLanguageTests(Base):
+    LANGS = {"ru": "Заявки на вступление", "ky": "Мүчөлүккө арыздар", "en": "Membership applications", "zh-hans": "入会申请"}
+
+    def setUp(self):
+        super().setUp()
+        self.client.force_login(User.objects.create_superuser("root", password="x"))
+
+    def test_switcher_changes_every_page(self):
+        call_command("setup_roles", verbosity=0)
+        pages = ["/admin/", "/admin/jsi18n/", "/admin/auth/user/add/", "/admin/auth/group/1/change/"]
+        pages += [f"/admin/core/{x._meta.model_name}/{end}" for x in apps.get_app_config("core").get_models()
+                  if x is not m.Stat for end in ("", "add/")]
+        for lang, title in self.LANGS.items():
+            r = self.client.post("/admin/language/", {"language": lang, "next": "/admin/"}, follow=True)
+            self.assertContains(r, title)
+            for url in pages:
+                self.assertEqual(self.client.get(url).status_code, 200, (lang, url))
+
+    def test_login_page_and_default(self):
+        self.client.logout()
+        self.assertContains(self.client.get("/admin/login/", headers={"accept-language": "en"}), "Вход в панель")
+        self.client.cookies["django_language"] = "zh-hans"
+        self.assertContains(self.client.get("/admin/login/"), "登录网站管理后台")
+
+    def test_admin_language_does_not_affect_api(self):
+        m.Direction.objects.create(slug="d", title_ru="Экспорт", title_en="Export", summary_ru="x")
+        self.client.cookies["django_language"] = "en"
+        self.assertEqual(self.client.get(f"{API}/directions/d").json()["title"], "Экспорт")

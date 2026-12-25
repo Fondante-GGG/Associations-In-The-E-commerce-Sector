@@ -1,7 +1,16 @@
-.app-sidebar,.app-sidebar .sidebar-brand{background:#0c2d6b!important}
-.app-main{background:#f3f6fb}
+.app-sidebar,.app-sidebar .sidebar-brand{background:#0b3642!important}
+.app-main{background:#eef6f9}
 .st{display:inline-block;padding:3px 10px;border-radius:6px;font-weight:600;font-size:13px;white-space:nowrap}
-.st-new{background:#dbe4f3;color:#0c2d6b}.st-in_progress{background:#fbe8cf;color:#7a4510}
+.st-new{background:#d5e9f1;color:#0b3642}.st-in_progress{background:#fbe8cf;color:#7a4510}
 .st-accepted{background:#d7f0e0;color:#0f5a30}.st-rejected{background:#f9dcdc;color:#8c1d1d}
-.login-box img,.login-logo img{width:84px!important;height:84px!important}
+.login-box img,.login-logo img{width:140px!important;height:140px!important}
 textarea.vLargeTextField{height:110px}
+/* Название текущего языка рядом с глобусом */
+.nav-item:has(#jazzy-languagemenu)>.nav-link::after{content:"Русский";margin-left:6px}
+html[lang=ky] .nav-item:has(#jazzy-languagemenu)>.nav-link::after{content:"Кыргызча"}
+html[lang=en] .nav-item:has(#jazzy-languagemenu)>.nav-link::after{content:"English"}
+html[lang|=zh] .nav-item:has(#jazzy-languagemenu)>.nav-link::after{content:"简体中文"}
+.login-langs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:20px}
+.login-langs button{border:0;background:none;padding:6px 8px;border-radius:6px;color:#114d5d}
+.login-langs button:hover{background:#eef6f9}
+.login-langs button[aria-current]{background:#114d5d;color:#fff}

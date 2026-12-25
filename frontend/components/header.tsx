@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { HTML_LANG, LANG_NAMES, LANG_SHORT, LANGS, type Dict, type Lang } from "@/lib/i18n";
-import { Mark } from "./art";
+import { Logo } from "./art";
 
 import { NAV } from "./nav";
 
@@ -45,14 +45,14 @@ export function Header({ lang, t, name }: { lang: Lang; t: Dict; name: string })
   const current = (p: string) => (path.startsWith(`/${lang}/${p}`) ? "page" : undefined);
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-white">
-      <div className="wrap flex min-h-20 items-center gap-3 min-[1400px]:gap-6">
-        <Link href={`/${lang}`} className="mr-auto flex min-w-0 items-center gap-3 py-3">
-          <Mark className="size-11 shrink-0" />
-          <strong className="xl:min-w-[12.5rem] max-w-[15.5rem] text-[14px] leading-[1.25] text-balance sm:text-[15px]">{name}</strong>
+      <div className="wrap flex min-h-[84px] items-center gap-3 min-[1400px]:gap-6">
+        <Link href={`/${lang}`} className="mr-auto flex min-w-0 items-center gap-3 py-2">
+          <Logo priority className="size-14 sm:size-16" />
+          <strong className="font-display xl:min-w-[12.5rem] max-w-[15.5rem] text-[14px] leading-[1.25] text-balance sm:text-[15px]">{name}</strong>
         </Link>
         <nav aria-label={t.menu} className="hidden items-center gap-4 text-[15px] xl:flex min-[1400px]:gap-7">
           {NAV.map((p) => (
-            <Link key={p} href={`/${lang}/${p}`} aria-current={current(p)} className="whitespace-nowrap border-b-2 border-transparent py-2.5 hover:text-brand aria-[current]:border-brand aria-[current]:text-brand">{t.nav[p]}</Link>
+            <Link key={p} href={`/${lang}/${p}`} aria-current={current(p)} className="whitespace-nowrap border-b-[3px] border-transparent py-2.5 hover:text-brand aria-[current]:border-gold aria-[current]:text-brand">{t.nav[p]}</Link>
           ))}
         </nav>
         <div className="flex shrink-0 items-center gap-1">
@@ -62,8 +62,8 @@ export function Header({ lang, t, name }: { lang: Lang; t: Dict; name: string })
               {LANG_SHORT[lang]}<ChevronDown size={16} className={langs ? "rotate-180" : ""} />
             </button>
             {langs && (
-              <div className="absolute right-0 top-full mt-2 w-44 rounded-card border border-line bg-white p-1.5 shadow-[0_12px_32px_rgb(12_45_107/.14)]">
-                <Suspense><LangLinks lang={lang} onPick={() => setLangs(false)} className="flex min-h-11 items-center justify-between rounded-btn px-3 text-[15px] hover:bg-mist aria-[current]:text-brand" /></Suspense>
+              <div className="absolute right-0 top-full mt-2 w-44 rounded-card border border-line bg-white p-1.5 shadow-[0_12px_32px_rgb(11_54_66/.16)]">
+                <Suspense><LangLinks lang={lang} onPick={() => setLangs(false)} className="flex min-h-11 items-center justify-between rounded-field px-3 text-[15px] hover:bg-mist aria-[current]:text-brand" /></Suspense>
               </div>
             )}
           </div>

@@ -1,12 +1,12 @@
-.van {
-  offset-path: path("M-20 722C220 668 420 724 660 688S1100 652 1460 690");
-  offset-distance: 38%;
-  offset-anchor: 0 0;
-  translate: 0 -14px;
-  animation: drive 26s linear infinite;
+/* Линия роста из логотипа прочерчивается один раз при загрузке. */
+.route {
+  stroke-dasharray: 1;
+  animation: draw 2s 0.2s cubic-bezier(0.6, 0, 0.2, 1) backwards;
 }
-
-@keyframes drive {
-  from { offset-distance: 0%; }
-  to { offset-distance: 100%; }
+.goal {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: arrive 0.45s 2s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
 }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes arrive { from { transform: scale(0); } }

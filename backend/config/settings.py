@@ -2,6 +2,7 @@ import os
 from pathlib import Path
 
 from django.core.exceptions import ImproperlyConfigured
+from django.utils.translation import gettext_lazy as _
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 env = os.environ.get
@@ -43,7 +44,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
-    "core.middleware.ApiLanguageMiddleware",
+    "core.middleware.LanguageMiddleware",
 ]
 
 ROOT_URLCONF = "config.urls"
@@ -51,7 +52,7 @@ WSGI_APPLICATION = "config.wsgi.application"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [],
+        "DIRS": [BASE_DIR / "templates"],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -84,6 +85,8 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 LANGUAGE_CODE = "ru"
+LOCALE_PATHS = [BASE_DIR / "core" / "locale"]
+LANGUAGE_COOKIE_AGE = 31536000
 LANGUAGES = [("ru", "Русский"), ("ky", "Кыргызча"), ("en", "English"), ("zh-hans", "简体中文")]
 MODELTRANSLATION_DEFAULT_LANGUAGE = "ru"
 MODELTRANSLATION_FALLBACK_LANGUAGES = ("ru",)
@@ -154,25 +157,24 @@ TINYMCE_DEFAULT_CONFIG = {
     "menubar": False,
     "plugins": "link lists table autolink",
     "toolbar": "undo redo | blocks | bold italic | bullist numlist | link table | removeformat",
-    "block_formats": "Абзац=p; Заголовок=h2; Подзаголовок=h3; Цитата=blockquote",
-    "language": "ru",
+    "block_formats": _("Абзац=p; Заголовок=h2; Подзаголовок=h3; Цитата=blockquote"),
     "promotion": False,
     "branding": False,
 }
 
 JAZZMIN_SETTINGS = {
-    "site_title": "Админка ассоциации",
-    "site_header": "Ассоциация",
-    "site_brand": "Ассоциация ЭК",
-    "site_logo": "admin/logo-white.svg",
-    "login_logo": "admin/logo.svg",
-    "site_icon": "admin/logo.svg",
-    "welcome_sign": "Вход в панель управления сайтом",
-    "copyright": "Ассоциация электронной коммерции Кыргызстана",
+    "site_title": _("Админка ассоциации"),
+    "site_header": _("Ассоциация"),
+    "site_brand": _("Ассоциация ЭК"),
+    "site_logo": "admin/logo.png",
+    "login_logo": "admin/logo.png",
+    "site_icon": "admin/logo.png",
+    "welcome_sign": _("Вход в панель управления сайтом"),
+    "copyright": _("Ассоциация электронной коммерции Кыргызстана"),
     "search_model": ["core.Member", "core.News", "core.Application"],
     "topmenu_links": [
-        {"name": "Открыть сайт", "url": SITE_URL, "new_window": True},
-        {"name": "Новые заявки", "url": "/admin/core/application/?status__exact=new"},
+        {"name": _("Открыть сайт"), "url": SITE_URL, "new_window": True},
+        {"name": _("Новые заявки"), "url": "/admin/core/application/?status__exact=new"},
     ],
     "order_with_respect_to": [
         "core.Application", "core.Message", "core.EventRegistration",
@@ -193,9 +195,10 @@ JAZZMIN_SETTINGS = {
     "changeform_format": "horizontal_tabs",
     "custom_css": "admin/brand.css",
     "related_modal_active": True,
+    "language_chooser": True,
 }
 JAZZMIN_UI_TWEAKS = {
-    "primary": "#1746a2",
+    "primary": "#114d5d",
     "navbar_fixed": True,
     "sidebar_nav_child_indent": True,
     "default_theme_mode": "light",

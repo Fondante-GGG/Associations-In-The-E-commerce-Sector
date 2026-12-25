@@ -1,0 +1,141 @@
+msgid ""
+msgstr ""
+"Language: ky\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "abbrev. day Monday"
+msgid "Mon"
+msgstr "Дш"
+
+msgctxt "abbrev. day Tuesday"
+msgid "Tue"
+msgstr "Шш"
+
+msgctxt "abbrev. day Wednesday"
+msgid "Wed"
+msgstr "Шр"
+
+msgctxt "abbrev. day Thursday"
+msgid "Thur"
+msgstr "Бш"
+
+msgctxt "abbrev. day Friday"
+msgid "Fri"
+msgstr "Жм"
+
+msgctxt "abbrev. day Saturday"
+msgid "Sat"
+msgstr "Иш"
+
+msgctxt "abbrev. day Sunday"
+msgid "Sun"
+msgstr "Жк"
+
+msgid "Monday"
+msgstr "Дүйшөмбү"
+
+msgid "Tuesday"
+msgstr "Шейшемби"
+
+msgid "Wednesday"
+msgstr "Шаршемби"
+
+msgid "Thursday"
+msgstr "Бейшемби"
+
+msgid "Friday"
+msgstr "Жума"
+
+msgid "Saturday"
+msgstr "Ишемби"
+
+msgid "Sunday"
+msgstr "Жекшемби"
+
+#, python-format
+msgid "Yesterday (%(date)s)"
+msgstr "Кечээ (%(date)s)"
+
+#, python-format
+msgid "Today (%(date)s)"
+msgstr "Бүгүн (%(date)s)"
+
+#, python-format
+msgid "Tomorrow (%(date)s)"
+msgstr "Эртең (%(date)s)"
+
+#, python-format
+msgid "%s (today)"
+msgstr "%s (бүгүн)"
+
+#, python-format
+msgid "%s (current selection)"
+msgstr "%s (тандалган)"
+
+#, python-format
+msgid "%s (today, current selection)"
+msgstr "%s (бүгүн, тандалган)"
+
+#, python-format
+msgid "%(month)s %(day)s, %(year)s"
+msgstr "%(day)s-%(month)s, %(year)s"
+
+#, python-format
+msgid "Next (%(month)s %(year)s)"
+msgstr "Кийинки (%(month)s %(year)s)"
+
+#, python-format
+msgid "Previous (%(month)s %(year)s)"
+msgstr "Мурунку (%(month)s %(year)s)"
+
+msgid "server"
+msgstr "сервер"
+
+msgid "(click to clear)"
+msgstr "(тазалоо үчүн басыңыз)"
+
+#, python-format
+msgid "Type into this box to filter down the list of selected %s."
+msgstr "Тандалган %s тизмесин чыпкалоо үчүн ушул жерге жазыңыз."
+
+#, python-format
+msgid "Remove all %s"
+msgstr "%s: баарын алып салуу"
+
+#, python-format
+msgid "Choose all %s"
+msgstr "%s: баарын тандоо"
+
+#, python-format
+msgid "Remove selected %s"
+msgstr "%s: белгиленгенди алып салуу"
+
+#, python-format
+msgid "Choose selected %s"
+msgstr "%s: белгиленгенди тандоо"
+
+#, python-format
+msgid "Choose %s by selecting them and then select the \"Choose\" arrow button."
+msgstr "%s тандоо үчүн аларды белгилеп, \"Тандоо\" жебесин басыңыз."
+
+#, python-format
+msgid "Remove %s by selecting them and then select the \"Remove\" arrow button."
+msgstr "%s алып салуу үчүн аларды белгилеп, \"Алып салуу\" жебесин басыңыз."
+
+#, python-format
+msgid "%s selected option not visible"
+msgstr "Тандалган %s вариант көрүнбөйт"
+
+#, python-format
+msgid "Note: Enter times in the %(timezone)s timezone. (You are %(offset)s hour ahead.)"
+msgstr "Эскертүү: убакытты %(timezone)s алкагында жазыңыз. (Сизде %(offset)s саат алдыда.)"
+
+#, python-format
+msgid "Note: Enter times in the %(timezone)s timezone. (You are %(offset)s hour behind.)"
+msgstr "Эскертүү: убакытты %(timezone)s алкагында жазыңыз. (Сизде %(offset)s саат артта.)"
+
+msgid "You have selected an action, and you haven’t made any changes on individual fields. You’re probably looking for the Run button rather than the Save button."
+msgstr "Сиз аракетти тандадыңыз, бирок талааларды өзгөрткөн жоксуз. Балким, сизге «Сактоо» эмес, «Аткаруу» баскычы керек."
