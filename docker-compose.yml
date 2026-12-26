@@ -17,8 +17,9 @@ services:
   backend:
     build: backend
     env_file: .env
-    environment:
+    environment: &app
       REDIS_URL: redis://redis:6379/0
+      TRANSLATE_URL: http://translator:5000
     volumes: [media:/app/media]
     depends_on:
       db: { condition: service_healthy }
@@ -27,6 +28,26 @@ services:
       test: ["CMD", "python", "-c", "import urllib.request as u;u.urlopen('http://localhost:8000/api/v1/settings')"]
       interval: 5s
       retries: 30
+    restart: unless-stopped
+  # Автоперевод: очередь из админки и сам переводчик. Наружу не открыт, тексты не покидают сервер.
+  worker:
+    build: backend
+    command: ["setpriv", "--reuid=app", "--regid=app", "--init-groups", "env", "HOME=/home/app", "python", "manage.py", "translate_worker"]
+    env_file: .env
+    environment: *app
+    volumes: [media:/app/media]
+    depends_on:
+      backend: { condition: service_healthy }
+    restart: unless-stopped
+  translator:
+    image: libretranslate/libretranslate:v1.11.0
+    environment:
+      LT_LOAD_ONLY: en,ru,ky,zh-Hans
+      LT_DISABLE_WEB_UI: "true"
+      LT_THREADS: 1
+    volumes: [translate:/home/libretranslate/.local]
+    mem_limit: 2g
+    cpus: 2
     restart: unless-stopped
   frontend:
     build:
@@ -63,3 +84,4 @@ services:
 volumes:
   db:
   media:
+  translate:

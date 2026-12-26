@@ -309,3 +309,31 @@ class Stat(models.Model):
 
     def __str__(self):
         return f"{self.value} {self.label}"
+
+
+class AutoText(models.Model):
+    """Текст, который написал автоперевод. Если в записи стоит другой, значит его исправил человек."""
+
+    model = models.CharField(max_length=40)
+    object_id = models.BigIntegerField()
+    field = models.CharField(max_length=40)
+    lang = models.CharField(max_length=10)
+    source = models.CharField(max_length=10)
+    source_hash = models.CharField(max_length=64)
+    text = models.TextField()
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["model", "object_id", "field", "lang"], name="one_auto_text")]
+
+
+class TranslationJob(models.Model):
+    """Очередь автоперевода."""
+
+    model = models.CharField(max_length=40)
+    object_id = models.BigIntegerField()
+    source = models.CharField(max_length=10, blank=True)
+    attempts = models.PositiveIntegerField(default=0)
+    updated_at = models.DateTimeField()
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["model", "object_id"], name="one_job_per_object")]

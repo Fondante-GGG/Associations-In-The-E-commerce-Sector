@@ -89,7 +89,8 @@ LOCALE_PATHS = [BASE_DIR / "core" / "locale"]
 LANGUAGE_COOKIE_AGE = 31536000
 LANGUAGES = [("ru", "Русский"), ("ky", "Кыргызча"), ("en", "English"), ("zh-hans", "简体中文")]
 MODELTRANSLATION_DEFAULT_LANGUAGE = "ru"
-MODELTRANSLATION_FALLBACK_LANGUAGES = ("ru",)
+# Пока автоперевод не готов, показываем текст на том языке, который заполнен.
+MODELTRANSLATION_FALLBACK_LANGUAGES = ("ru", "en", "zh-hans", "ky")
 TIME_ZONE = "Asia/Bishkek"
 USE_I18N = True
 USE_TZ = True
@@ -151,6 +152,9 @@ TELEGRAM_BOT_TOKEN = env("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_CHAT_ID = env("TELEGRAM_CHAT_ID", "")
 # Cloudflare Turnstile: без ключа проверка выключена, работают honeypot и лимит запросов.
 TURNSTILE_SECRET = env("TURNSTILE_SECRET", "")
+
+# LibreTranslate на нашем сервере. Без адреса автоперевод выключен.
+TRANSLATE_URL = env("TRANSLATE_URL", "").rstrip("/")
 
 TINYMCE_DEFAULT_CONFIG = {
     "height": 420,

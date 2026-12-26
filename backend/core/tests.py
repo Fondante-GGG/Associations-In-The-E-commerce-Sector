@@ -1,5 +1,7 @@
 from datetime import timedelta
 from io import BytesIO
+from unittest.mock import patch
+from urllib.error import URLError
 
 from django.apps import apps
 from django.contrib.auth.models import Group, User
@@ -9,6 +11,7 @@ from django.test import TestCase, override_settings
 from django.utils import timezone
 from openpyxl import load_workbook
 
+from . import autotranslate
 from . import models as m
 
 API = "/api/v1"
@@ -131,7 +134,7 @@ class AdminLanguageTests(Base):
         call_command("setup_roles", verbosity=0)
         pages = ["/admin/", "/admin/jsi18n/", "/admin/auth/user/add/", "/admin/auth/group/1/change/"]
         pages += [f"/admin/core/{x._meta.model_name}/{end}" for x in apps.get_app_config("core").get_models()
-                  if x is not m.Stat for end in ("", "add/")]
+                  if x not in (m.Stat, m.AutoText, m.TranslationJob) for end in ("", "add/")]
         for lang, title in self.LANGS.items():
             r = self.client.post("/admin/language/", {"language": lang, "next": "/admin/"}, follow=True)
             self.assertContains(r, title)
@@ -148,3 +151,91 @@ class AdminLanguageTests(Base):
         m.Direction.objects.create(slug="d", title_ru="Экспорт", title_en="Export", summary_ru="x")
         self.client.cookies["django_language"] = "en"
         self.assertEqual(self.client.get(f"{API}/directions/d").json()["title"], "Экспорт")
+
+
+def fake_translate(text, source, target, html=False, timeout=0):
+    return f"<p>{target}: {text}</p><script>x</script>" if html else f"{target}: {text}"
+
+
+@override_settings(TRANSLATE_URL="http://translator")
+class AutoTranslateTests(Base):
+    def setUp(self):
+        super().setUp()
+        self.client.force_login(User.objects.create_superuser("root", password="x"))
+        self.category = m.NewsCategory.objects.create(slug="c", name_ru="c", name_ky="c", name_en="c", name_zh_hans="c")
+
+    def save(self, obj=None, **data):
+        fields = [f"{f}_{s}" for f in ("title", "summary", "body", "seo_title", "seo_description") for s in m.LANG_SUFFIXES]
+        old = {f: getattr(obj, f) or "" for f in fields} if obj else {}
+        form = {"slug": obj.slug if obj else "", "category": self.category.pk, "status": "published",
+                "published_at_0": "25.12.2026", "published_at_1": "10:00", **old, **data}
+        with patch("core.autotranslate.translate", fake_translate):
+            r = self.client.post(f"/admin/core/news/{f'{obj.pk}/change' if obj else 'add'}/", form)
+            self.assertEqual(r.status_code, 302, r.context and r.context["errors"])
+            call_command("translate_worker", once=True)
+        self.assertFalse(m.TranslationJob.objects.exists())
+        return m.News.objects.get()
+
+    def test_only_chinese_filled(self):
+        n = self.save(title_zh_hans="论坛", summary_zh_hans="简介", body_zh_hans="<p>正文</p>")
+        self.assertEqual((n.title_ru, n.title_ky, n.title_en), ("ru: 论坛", "ky: 论坛", "en: 论坛"))
+        self.assertEqual((n.title_zh_hans, n.slug), ("论坛", "en"))
+        self.assertIn("en: ", n.body_en)
+        self.assertNotIn("script", n.body_en)
+        self.assertFalse(n.seo_title_ru)
+
+    def test_manual_text_kept_and_auto_text_follows_source(self):
+        n = self.save(title_zh_hans="A", summary_zh_hans="S")
+        n = self.save(n, title_en="By hand")
+        self.assertEqual((n.title_en, n.title_ru), ("By hand", "ru: A"))
+        n = self.save(n, title_zh_hans="B")
+        self.assertEqual((n.title_en, n.title_ru, n.title_ky), ("By hand", "ru: B", "ky: B"))
+
+    def test_existing_translations_untouched_unless_asked(self):
+        full = {f"{f}_{s}": f"{f} {s}" for f in ("title", "summary") for s in m.LANG_SUFFIXES}
+        n = self.save(**full)
+        n = self.save(n, title_ru="Новое")
+        self.assertEqual(n.title_en, "title en")
+        n = self.save(n, translate_from="ru")
+        self.assertEqual((n.title_en, n.title_ru), ("en: Новое", "Новое"))
+
+    def test_empty_everywhere_is_an_error(self):
+        r = self.client.post("/admin/core/newscategory/add/", {})
+        self.assertContains(r, "хотя бы на одном языке")
+
+    def test_translator_down_keeps_text_and_job(self):
+        with patch("core.autotranslate.translate", side_effect=URLError("down")):
+            r = self.client.post("/admin/core/newscategory/add/", {"name_zh_hans": "新闻"})
+            self.assertEqual(r.status_code, 302)
+            call_command("translate_worker", once=True)
+        c = m.NewsCategory.objects.get(name_zh_hans="新闻")
+        self.assertEqual((c.name, m.TranslationJob.objects.get().attempts), ("新闻", 0))
+
+    def test_edit_during_translation_wins(self):
+        c = m.NewsCategory.objects.create(slug="x", name_zh_hans="新闻")
+
+        def slow(text, source, target, **kw):
+            m.NewsCategory.objects.filter(pk=c.pk).update(name_en="Edited")
+            return target
+
+        with patch("core.autotranslate.translate", slow):
+            autotranslate.enqueue(c)
+            call_command("translate_worker", once=True)
+        c.refresh_from_db()
+        self.assertEqual((c.name_en, c.name_ru), ("Edited", "ru"))
+
+    @override_settings(MEDIA_ROOT="/tmp/assoc-test-media")
+    def test_statistics_rows(self):
+        call_command("seed_demo", verbosity=0)
+        stat = m.Stat.objects.first()
+        stat.label_en = ""
+        stat.save()
+        with patch("core.autotranslate.translate", fake_translate):
+            self.assertTrue(autotranslate.enqueue(stat))
+            call_command("translate_worker", once=True)
+        stat.refresh_from_db()
+        self.assertEqual(stat.label_en, f"en: {stat.label_ru}")
+
+    def test_long_slug_is_cut_between_words(self):
+        n = self.save(title_en="The association will hold an electronic commerce forum in Osh", summary_en="x")
+        self.assertEqual(n.slug, "the-association-will-hold-an-electronic")

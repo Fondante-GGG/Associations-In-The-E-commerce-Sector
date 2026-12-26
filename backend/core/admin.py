@@ -1,13 +1,17 @@
-from django.contrib import admin
+from django import forms
+from django.conf import settings
+from django.contrib import admin, messages
 from django.contrib.admin.models import LogEntry
 from django.contrib.auth.admin import GroupAdmin, UserAdmin
 from django.contrib.auth.models import Group, User
 from django.http import HttpResponse
 from django.utils import timezone
 from django.utils.html import format_html
+from django.utils.text import slugify
 from django.utils.translation import gettext, gettext_lazy as _
 from openpyxl import Workbook
 
+from . import autotranslate
 from . import models as m
 
 LANG_TABS = [("ru", "Русский"), ("ky", "Кыргызча"), ("en", "English"), ("zh_hans", "中文")]
@@ -38,15 +42,91 @@ def export_xlsx(modeladmin, request, queryset):
     return response
 
 
+class AnyLanguageForm(forms.ModelForm):
+    """Обязательный текст достаточно заполнить на одном языке, остальные сделает автоперевод."""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for name in autotranslate.translated_fields(self._meta.model):
+            for code, _name in LANG_TABS:
+                if f"{name}_{code}" in self.fields:
+                    self.fields[f"{name}_{code}"].required = False
+        if "slug" in self.fields:
+            self.fields["slug"].required = False
+            self.fields["slug"].help_text = _("Можно не заполнять: адрес создастся сам")
+        if self.instance.pk:
+            self.mark_auto()
+
+    def mark_auto(self):
+        for row in m.AutoText.objects.filter(model=self._meta.model._meta.model_name, object_id=self.instance.pk):
+            name = f"{row.field}_{row.lang}"
+            if name in self.fields and row.text == autotranslate.plain(getattr(self.instance, name)):
+                self.fields[name].help_text = _("Переведено автоматически. Если исправить, ваш текст сохранится.")
+
+    def clean(self):
+        data = super().clean()
+        for name in autotranslate.translated_fields(self._meta.model):
+            keys = [f"{name}_{code}" for code, _name in LANG_TABS]
+            if self._meta.model._meta.get_field(name).blank or keys[0] not in self.fields:
+                continue
+            if not any(data.get(k) for k in keys) and not any(k in self.errors for k in keys):
+                self.add_error(keys[0], _("Заполните это поле хотя бы на одном языке."))
+        if "slug" in self.fields and "slug" not in self.errors and not data.get("slug") and not self.errors:
+            data["slug"] = self.make_slug(data)
+        return data
+
+    def make_slug(self, data):
+        """Адрес из английского названия, а без него из даты."""
+        model = self._meta.model
+        name = "title" if "title_ru" in data else "name"
+        text = data.get(f"{name}_en") or data.get(name) or ""
+        source = next((s for s in autotranslate.SOURCE_ORDER if data.get(f"{name}_{s}")), "ru")
+        if not slugify(text) and settings.TRANSLATE_URL:
+            try:
+                text = autotranslate.translate(data.get(f"{name}_{source}") or text, source, "en", timeout=8)
+            except (OSError, ValueError):
+                pass
+        base = slugify(text)
+        if len(base) > 44:
+            base = base[:45].rsplit("-", 1)[0][:44]
+        base = base or f"{model._meta.model_name}-{timezone.localtime():%Y%m%d-%H%M%S}"
+        slug, n = base, 2
+        while model.objects.filter(slug=slug).exclude(pk=self.instance.pk).exists():
+            slug, n = f"{base}-{n}", n + 1
+        return slug
+
+
+class LangTabsForm(AnyLanguageForm):
+    translate_from = forms.ChoiceField(
+        label=_("Перевести заново с языка"), required=False,
+        choices=[("", _("Не менять готовые переводы")), *LANG_TABS],
+        help_text=_("Тексты на остальных языках заменятся переводом с выбранного, даже исправленные вручную"),
+    )
+
+
 class LangTabsAdmin(admin.ModelAdmin):
     """Вкладка «Основное» и по вкладке на каждый язык."""
+
+    form = LangTabsForm
 
     main = ()
     translated = ()
 
     def get_fieldsets(self, request, obj=None):
         tabs = [(name, {"fields": [f"{f}_{code}" for f in self.translated]}) for code, name in LANG_TABS]
-        return [(_("Основное"), {"fields": self.main}), *tabs] if self.main else tabs
+        extra = ("translate_from",) if obj and settings.TRANSLATE_URL else ()
+        return [(_("Основное"), {"fields": (*self.main, *extra)}), *tabs]
+
+    def save_related(self, request, form, formsets, change):
+        super().save_related(request, form, formsets, change)
+        force = form.cleaned_data.get("translate_from", "")
+        rows = [f.instance for fs in formsets for f in fs.forms if f.instance.pk and f not in fs.deleted_forms]
+        queued = [autotranslate.enqueue(obj, force) for obj in (form.instance, *rows)]
+        # В списке сохраняется сразу несколько записей, сообщение нужно одно.
+        if any(queued) and not getattr(request, "translation_announced", False):
+            request.translation_announced = True
+            messages.info(
+                request, _("Остальные языки переводятся автоматически. Обновите страницу через минуту и проверьте перевод."))
 
 
 def thumb(field, label):
@@ -168,6 +248,7 @@ class LeaderAdmin(LangTabsAdmin):
 
 class StatInline(admin.TabularInline):
     model = m.Stat
+    form = AnyLanguageForm
     extra = 0
     fields = ("value", *(f"label_{code}" for code, name in LANG_TABS), "order")
 

@@ -53,3 +53,4 @@ docker compose exec -T -u root backend tar xz -C /app/media < backups/media-ДА
 | Логотип | `frontend/public/logo.png`, `frontend/app/icon.png`, `frontend/app/apple-icon.png`, `backend/static/admin/logo.png` |
 | Иллюстрации | `frontend/components/art.tsx` |
 | Контент | админка, см. [инструкцию редактора](docs/editor.md) |
+| Автоперевод | сервисы `worker` и `translator` в `docker-compose.yml`, код в `backend/core/autotranslate.py`. Локально включается переменной `TRANSLATE_URL` |

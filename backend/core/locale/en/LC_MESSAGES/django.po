@@ -372,3 +372,24 @@ msgstr "Manager"
 
 msgid "Администратор"
 msgstr "Administrator"
+
+msgid "Можно не заполнять: адрес создастся сам"
+msgstr "Optional: the address is created automatically"
+
+msgid "Переведено автоматически. Если исправить, ваш текст сохранится."
+msgstr "Translated automatically. If you edit it, your text is kept."
+
+msgid "Заполните это поле хотя бы на одном языке."
+msgstr "Fill in this field in at least one language."
+
+msgid "Перевести заново с языка"
+msgstr "Translate again from"
+
+msgid "Не менять готовые переводы"
+msgstr "Keep existing translations"
+
+msgid "Тексты на остальных языках заменятся переводом с выбранного, даже исправленные вручную"
+msgstr "Texts in the other languages are replaced with a translation from the chosen one, including manual edits"
+
+msgid "Остальные языки переводятся автоматически. Обновите страницу через минуту и проверьте перевод."
+msgstr "The other languages are being translated automatically. Refresh the page in a minute and check the translation."
