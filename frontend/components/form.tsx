@@ -2,7 +2,7 @@
 import { CircleCheck, LoaderCircle } from "lucide-react";
 import Link from "next/link";
 import Script from "next/script";
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { Dict, Lang } from "@/lib/i18n";
 
 type Name = "company" | "tax_id" | "contact_name" | "name" | "email" | "phone" | "website" | "category" | "message" | "text";
@@ -15,7 +15,20 @@ const AUTOCOMPLETE: Partial<Record<Name, string>> = { company: "organization", c
 /** Наш текст вместо стандартного ответа сервера: у Django нет хороших кыргызских переводов. */
 const FALLBACK: Partial<Record<Name, string>> = { email: "email", phone: "phone", tax_id: "tax_id", website: "url" };
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_KEY;
+/** Кыргызского у Turnstile нет, показываем русский. */
+const CAPTCHA_LANG: Record<Lang, string> = { ru: "ru", ky: "ru", en: "en", zh: "zh-cn" };
+type Turnstile = { render(el: HTMLElement, o: { sitekey: string; language: string }): string; reset(id?: string): void; remove(id: string): void };
+const turnstile = () => (window as { turnstile?: Turnstile }).turnstile;
 const site = (v: string) => (v && !/^https?:\/\//i.test(v) ? `https://${v}` : v);
+
+/** Рисуем сами: автоматически скрипт делает это только один раз, и на следующей странице капчи бы не было. */
+function Captcha({ lang }: { lang: Lang }) {
+  const box = useRef<HTMLDivElement>(null);
+  const id = useRef<string>(undefined);
+  useEffect(() => () => { if (id.current) turnstile()?.remove(id.current); id.current = undefined; }, []);
+  const show = () => { if (box.current && !id.current) id.current = turnstile()?.render(box.current, { sitekey: SITE_KEY!, language: CAPTCHA_LANG[lang] }); };
+  return (<div className="sm:col-span-2"><Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" onReady={show} /><div ref={box} /></div>);
+}
 
 export function Form({ kind, endpoint, fields, lang, t }: { kind: Kind; endpoint: string; fields: Field[]; lang: Lang; t: Dict }) {
   const f = t.form;
@@ -73,7 +86,7 @@ export function Form({ kind, endpoint, fields, lang, t }: { kind: Kind; endpoint
       fail({ form: "network" });
     } finally {
       busy.current = false;
-      (window as { turnstile?: { reset(): void } }).turnstile?.reset();
+      if (SITE_KEY) turnstile()?.reset();
     }
   }
 
@@ -121,7 +134,7 @@ export function Form({ kind, endpoint, fields, lang, t }: { kind: Kind; endpoint
         </label>
         {errors.consent && <p id="f-consent-e" className="text-[15px] text-danger">{text(errors.consent)}</p>}
       </div>
-      {SITE_KEY && (<div className="sm:col-span-2"><Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" /><div className="cf-turnstile" data-sitekey={SITE_KEY} data-language={lang} /></div>)}
+      {SITE_KEY && <Captcha lang={lang} />}
       <div className="flex flex-wrap items-center gap-x-5 gap-y-3 sm:col-span-2">
         <button className="btn min-w-44" disabled={state === "sending"}>
           {state === "sending" ? <><LoaderCircle size={20} className="animate-spin" aria-hidden="true" />{f.sending}</> : f.send}

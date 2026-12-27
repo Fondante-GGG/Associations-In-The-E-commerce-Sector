@@ -30,6 +30,7 @@ export const en: Dict = {
     lead: "Companies developing online trade in Kyrgyzstan.",
     searchLabel: "Name or description", find: "Search", all: "All",
     empty: "No companies match your search", emptyHint: "Change the search or choose another category.", reset: "Reset filters",
+    none: "The directory is being filled", noneHint: "Companies that join the association will appear here.",
     website: "Visit website", since: "Member since", category: "Category", back: "All members",
   },
   newsPage: { lead: "Association news, rule changes and useful guides.", all: "All", empty: "No news in this category yet", more: "More news" },

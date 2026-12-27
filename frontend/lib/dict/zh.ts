@@ -30,6 +30,7 @@ export const zh: Dict = {
     lead: "推动吉尔吉斯斯坦网络贸易发展的企业。",
     searchLabel: "名称或简介", find: "搜索", all: "全部",
     empty: "没有符合条件的企业", emptyHint: "请修改关键词或选择其他类别。", reset: "清除筛选",
+    none: "会员名录即将更新", noneHint: "加入协会的企业将在此展示。",
     website: "访问网站", since: "入会日期", category: "类别", back: "全部会员",
   },
   newsPage: { lead: "协会动态、规则变化与实用资料。", all: "全部", empty: "该栏目暂无新闻", more: "更多新闻" },

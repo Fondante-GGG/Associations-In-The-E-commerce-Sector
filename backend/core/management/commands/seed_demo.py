@@ -10,15 +10,17 @@ from core import models as m
 
 from ._demo import CATEGORIES, DIRECTIONS, DOCUMENTS, EVENTS, LEADERS, MEMBERS, NEWS, NEWS_CATEGORIES, PAGES, SETTINGS, STATS
 
+PHONE, EMAIL = "+996 (312) 555-000", "info@example.kg"
+LEADER_NAME = ("Имя Фамилия", "Аты-жөнү", "Full name", "姓名")
 SUFFIXES = ("ru", "ky", "en", "zh_hans")
 
 
 def tr(**fields):
-    """title=(ru, ky, en, zh) -> title_ru=..., title_ky=... Списки превращаются в абзацы."""
+    """title=(ru, ky, en, zh) -> title_ru=..., title_ky=... Списки превращаются в абзацы, готовые теги остаются как есть."""
     out = {}
     for name, values in fields.items():
         for suffix, value in zip(SUFFIXES, values, strict=True):
-            out[f"{name}_{suffix}"] = "".join(f"<p>{p}</p>" for p in value) if isinstance(value, list) else value
+            out[f"{name}_{suffix}"] = "".join(p if p.startswith("<") else f"<p>{p}</p>" for p in value) if isinstance(value, list) else value
     return out
 
 
@@ -50,7 +52,7 @@ class Command(BaseCommand):
         today = timezone.localtime().replace(hour=0, minute=0, second=0, microsecond=0)
 
         site = m.SiteSettings.objects.create(
-            phone="+996 (312) 555-000", email="info@example.kg", latitude=40.5122466, longitude=72.8053418,
+            phone=PHONE, email=EMAIL, latitude=40.5122466, longitude=72.8053418,
             demo_notice=True, **tr(**SETTINGS),
         )
         for i, (value, label) in enumerate(STATS):
@@ -78,8 +80,7 @@ class Command(BaseCommand):
         for slug, title, lead, body in PAGES:
             m.Page.objects.create(slug=slug, **tr(title=title, lead=lead, body=body))
         for i, position in enumerate(LEADERS):
-            name = ("Имя Фамилия", "Аты-жөнү", "Full name", "姓名")
-            m.Leader.objects.create(order=i, **tr(name=name, position=position))
+            m.Leader.objects.create(order=i, **tr(name=LEADER_NAME, position=position))
         for i, title in enumerate(DOCUMENTS):
             m.Document.objects.create(order=i, file=ContentFile(sample_pdf(), "sample.pdf"), **tr(title=title))
         self.stdout.write("Примеры добавлены")

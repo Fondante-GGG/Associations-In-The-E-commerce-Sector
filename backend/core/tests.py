@@ -1,5 +1,5 @@
 from datetime import timedelta
-from io import BytesIO
+from io import BytesIO, StringIO
 from unittest.mock import patch
 from urllib.error import URLError
 
@@ -123,6 +123,42 @@ class ContentTests(Base):
                 sep = "&" if "?" in url else "?"
                 self.assertEqual(self.client.get(f"{API}/{url}{sep}lang={lang}").status_code, 200, url)
         self.assertEqual(self.client.get("/api/docs").status_code, 200)
+
+
+@override_settings(MEDIA_ROOT="/tmp/assoc-test-media")
+class CleanDemoTests(Base):
+    def setUp(self):
+        super().setUp()
+        call_command("seed_demo", verbosity=0, stdout=StringIO())
+
+    def clean(self, *args):
+        out = StringIO()
+        call_command("clean_demo", *args, stdout=out)
+        return out.getvalue()
+
+    def test_dry_run_changes_nothing(self):
+        self.assertIn("Ничего не изменено", self.clean())
+        self.assertEqual((m.Member.objects.filter(published=True).count(), m.Leader.objects.count()), (12, 3))
+        self.assertTrue(m.SiteSettings.load().demo_notice)
+
+    def test_samples_removed_and_real_records_kept(self):
+        m.News.objects.filter(slug="site-launch").update(title_ru="Мы открылись")
+        m.Leader.objects.filter(order=0).update(name_ru="Айгүль Асанова")
+        m.SiteSettings.objects.update(phone="+996 700 123 456", address_ru="г. Ош, ул. Мухаммеда Аль Джиннаха, 15/1")
+        m.Page.objects.filter(slug="privacy").update(body_ru="<p>Текст юриста</p>")
+        event = m.Event.objects.get(slug="ecommerce-forum")
+        event.registrations.create(name="A", email="a@example.com", phone="1234567")
+        self.clean("--apply")
+        self.assertFalse(m.Member.objects.filter(published=True).exists())
+        self.assertEqual(m.News.objects.get(status="published").slug, "site-launch")
+        self.assertEqual(m.Leader.objects.get().name_ru, "Айгүль Асанова")
+        self.assertEqual(m.Event.objects.get(), event)
+        self.assertFalse(m.Document.objects.exists() or m.Stat.objects.exists())
+        site = m.SiteSettings.load()
+        self.assertEqual((site.phone, site.email, site.demo_notice), ("+996 700 123 456", "", False))
+        self.assertIn("Али Джиннаха", site.address_ru)
+        self.assertEqual(m.Page.objects.get(slug="privacy").body_ru, "<p>Текст юриста</p>")
+        self.assertIn("Нетронутых примеров нет", self.clean("--apply"))
 
 
 class RoleTests(Base):

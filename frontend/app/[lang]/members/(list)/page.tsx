@@ -43,7 +43,7 @@ export default async function Members({ params, searchParams }: LangParams & Que
         </nav>
         {list?.results.length ? (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{list.results.map((m) => <MemberCard key={m.slug} m={m} lang={lang} />)}</div>
-        ) : (
+        ) : !search && !category ? <Empty title={p.none} hint={p.noneHint} /> : (
           <Empty title={p.empty} hint={p.emptyHint}><Link className="btn btn-line" href={`/${lang}/members`}>{p.reset}</Link></Empty>
         )}
         <Pagination count={list?.count ?? 0} page={page} t={t} href={(n) => href({ page: String(n) })} />
