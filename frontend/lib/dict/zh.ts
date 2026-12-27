@@ -4,6 +4,7 @@ export const zh: Dict = {
   org: "吉尔吉斯斯坦电子商务协会",
   demo: "演示版本：网站上的企业、数字和活动均为示例。",
   skip: "跳到正文",
+  breadcrumb: "面包屑导航",
   home: "首页",
   nav: { about: "关于我们", directions: "工作领域", members: "会员", news: "新闻", events: "活动", contacts: "联系我们" },
   menu: "菜单", close: "关闭", search: "搜索", language: "语言", joinShort: "加入", join: "成为会员",

@@ -20,6 +20,11 @@ class Pages(PageNumberPagination):
     max_page_size = 100
 
 
+def query(request, name):
+    """Параметр адреса без NUL: PostgreSQL отвечает на такой символ ошибкой."""
+    return request.query_params.get(name, "").replace("\0", "").strip()
+
+
 def published_news():
     return m.News.objects.filter(status="published", published_at__lte=timezone.now()).select_related("category")
 
@@ -88,10 +93,10 @@ class MembersView(generics.ListAPIView):
     pagination_class = Pages
 
     def get_queryset(self):
-        qs, p = published_members(), self.request.query_params
-        if p.get("category"):
-            qs = qs.filter(category__slug=p["category"])
-        if q := p.get("search", "").strip():
+        qs = published_members()
+        if cat := query(self.request, "category"):
+            qs = qs.filter(category__slug=cat)
+        if q := query(self.request, "search")[:100]:
             qs = qs.filter(Q(name__icontains=q) | Q(description__icontains=q))
         return qs
 
@@ -116,7 +121,7 @@ class NewsListView(generics.ListAPIView):
 
     def get_queryset(self):
         qs = published_news()
-        if cat := self.request.query_params.get("category"):
+        if cat := query(self.request, "category"):
             qs = qs.filter(category__slug=cat)
         return qs
 
@@ -185,7 +190,7 @@ class RegistrationView(FormView):
 class SearchView(APIView):
     @extend_schema(parameters=[OpenApiParameter("q", required=True)], responses=dict)
     def get(self, request):
-        q = request.query_params.get("q", "").strip()[:100]
+        q = query(request, "q")[:100]
         if len(q) < 2:
             return Response({"news": [], "members": [], "events": [], "pages": []})
         text = Q(title__icontains=q) | Q(summary__icontains=q) | Q(body__icontains=q)

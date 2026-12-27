@@ -4,6 +4,7 @@ export const en: Dict = {
   org: "E-Commerce Association of Kyrgyzstan",
   demo: "Demo version: companies, figures and events on this site are examples.",
   skip: "Skip to content",
+  breadcrumb: "Breadcrumb",
   home: "Home",
   nav: { about: "About", directions: "What we do", members: "Members", news: "News", events: "Events", contacts: "Contacts" },
   menu: "Menu", close: "Close", search: "Search", language: "Language", joinShort: "Join", join: "Become a member",

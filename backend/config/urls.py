@@ -13,7 +13,6 @@ urlpatterns = [
     # Словарь скриптов админки вместе с нашими дополнениями из core/locale
     path("admin/jsi18n/", JavaScriptCatalog.as_view(packages=["django.contrib.admin", "core"])),
     path("admin/", admin.site.urls),
-    path("tinymce/", include("tinymce.urls")),
     path("api/v1/", include("core.urls")),
     path("api/schema", SpectacularAPIView.as_view(), name="schema"),
     path("api/docs", SpectacularSwaggerView.as_view(url_name="schema", renderer_classes=[TemplateHTMLRenderer])),

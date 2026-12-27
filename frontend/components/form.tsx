@@ -12,6 +12,8 @@ type Errors = Record<string, string>;
 
 const TYPE: Partial<Record<Name, string>> = { email: "email", phone: "tel" };
 const AUTOCOMPLETE: Partial<Record<Name, string>> = { company: "organization", contact_name: "name", name: "name", email: "email", phone: "tel", website: "url" };
+/** Наш текст вместо стандартного ответа сервера: у Django нет хороших кыргызских переводов. */
+const FALLBACK: Partial<Record<Name, string>> = { email: "email", phone: "phone", tax_id: "tax_id", website: "url" };
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_KEY;
 const site = (v: string) => (v && !/^https?:\/\//i.test(v) ? `https://${v}` : v);
 
@@ -63,7 +65,8 @@ export function Form({ kind, endpoint, fields, lang, t }: { kind: Kind; endpoint
       const e: Errors = {};
       for (const [k, v] of Object.entries((await res.json()) as Record<string, string[]>)) {
         const known = k === "consent" || fields.some((x) => x.name === k);
-        e[known ? k : "form"] = String([v].flat()[0]);
+        const code = String([v].flat()[0]);
+        e[known ? k : "form"] = code in f.errors ? code : (FALLBACK[k as Name] ?? code);
       }
       fail({ form: "check", ...e });
     } catch {

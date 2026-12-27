@@ -1,5 +1,6 @@
 import json
 import logging
+import re
 import threading
 import urllib.request
 
@@ -11,11 +12,19 @@ from django.utils import translation
 log = logging.getLogger(__name__)
 
 THANKS = {
-    "ru": ("Мы получили ваше обращение", "Здравствуйте, {name}!\n\nМы получили ваше обращение: {topic}. Менеджер ответит вам в рабочее время."),
-    "ky": ("Кайрылууңузду алдык", "Саламатсызбы, {name}!\n\nКайрылууңузду алдык: {topic}. Менеджер жумуш убактысында жооп берет."),
-    "en": ("We have received your request", "Hello {name},\n\nWe have received your request: {topic}. A manager will reply during working hours."),
-    "zh-hans": ("我们已收到您的信息", "{name}，您好！\n\n我们已收到您的信息：{topic}。工作人员将在工作时间内回复您。"),
+    "ru": ("Мы получили ваше обращение", "{hello}\n\nМы получили ваше обращение: {topic}. Менеджер ответит вам в рабочее время."),
+    "ky": ("Кайрылууңузду алдык", "{hello}\n\nКайрылууңузду алдык: {topic}. Менеджер жумуш убактысында жооп берет."),
+    "en": ("We have received your request", "{hello}\n\nWe have received your request: {topic}. A manager will reply during working hours."),
+    "zh-hans": ("我们已收到您的信息", "{hello}\n\n我们已收到您的信息：{topic}。工作人员将在工作时间内回复您。"),
 }
+HELLO = {
+    "ru": ("Здравствуйте, {name}!", "Здравствуйте!"),
+    "ky": ("Саламатсызбы, {name}!", "Саламатсызбы!"),
+    "en": ("Hello {name},", "Hello,"),
+    "zh-hans": ("{name}，您好！", "您好！"),
+}
+# Письмо уходит на любой указанный адрес, поэтому ссылка или реклама в поле «Имя» не должна в него попасть.
+PERSON = re.compile(r"[^\W\d_]+(?:(?:\. ?| |[-'’])[^\W\d_]+){0,4}\.?")
 TOPICS = {
     "application": {"ru": "заявка на вступление", "ky": "мүчөлүккө арыз", "en": "membership application", "zh-hans": "入会申请"},
     "message": {"ru": "сообщение с сайта", "ky": "сайттан билдирүү", "en": "website message", "zh-hans": "网站留言"},
@@ -40,6 +49,13 @@ def _attempt(label, fn, *args):
         log.error("Не удалось отправить уведомление (%s): %s", label, type(e).__name__)
 
 
+def _hello(name, lang):
+    named, plain = HELLO[lang]
+    # Точка внутри имени допустима только после инициала: «А.Иванов», но не «site.com».
+    ok = len(name) <= 60 and PERSON.fullmatch(name) and not re.search(r"\w{2,}\.\w", name)
+    return named.format(name=name) if ok else plain
+
+
 def _deliver(kind, obj, name, lang):
     fields = [f for f in obj._meta.fields if f.name not in ("id", "status", "manager_comment", "processed", "created_at")]
     lines = [f"{f.verbose_name}: {getattr(obj, f.name)}" for f in fields if getattr(obj, f.name)]
@@ -50,7 +66,7 @@ def _deliver(kind, obj, name, lang):
     if settings.TELEGRAM_BOT_TOKEN and settings.TELEGRAM_CHAT_ID:
         _attempt("Telegram", _telegram, text)
     subject, body = THANKS[lang]
-    _attempt("отправителю", send_mail, subject, body.format(name=name, topic=TOPICS[kind][lang]), None, [obj.email])
+    _attempt("отправителю", send_mail, subject, body.format(hello=_hello(name, lang), topic=TOPICS[kind][lang]), None, [obj.email])
 
 
 def notify(kind, obj, name):

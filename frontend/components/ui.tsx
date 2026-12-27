@@ -25,7 +25,7 @@ export function PageHead({ lang, t, title, lead, parent, children }: { lang: Lan
     <div className="relative overflow-hidden bg-mist">
       <SealScene className="absolute -right-24 -top-[104px] hidden w-[620px] lg:block xl:right-0" />
       <div className="wrap relative pb-12 pt-6 md:pb-16">
-        <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-x-2 text-[15px] text-muted">
+        <nav aria-label={t.breadcrumb} className="mb-8 flex flex-wrap items-center gap-x-2 text-[15px] text-muted">
           <Link href={`/${lang}`} className="inline-flex min-h-11 items-center hover:text-brand">{t.home}</Link>
           {parent && (<><ChevronRight size={16} aria-hidden="true" /><Link href={`/${lang}${parent[0]}`} className="inline-flex min-h-11 items-center hover:text-brand">{parent[1]}</Link></>)}
         </nav>

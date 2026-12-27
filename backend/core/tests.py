@@ -7,12 +7,15 @@ from django.apps import apps
 from django.contrib.auth.models import Group, User
 from django.core.cache import cache
 from django.core.management import call_command
+from django.db import connection
 from django.test import TestCase, override_settings
+from django.test.utils import CaptureQueriesContext
 from django.utils import timezone
 from openpyxl import load_workbook
 
 from . import autotranslate
 from . import models as m
+from .notify import _hello
 
 API = "/api/v1"
 CONTACT = {"email": "a@example.com", "phone": "+996 700 123 456", "consent": True}
@@ -69,6 +72,32 @@ class FormTests(Base):
         e.starts_at = e.ends_at = timezone.now() - timedelta(days=1)
         e.save()
         self.assertEqual(self.post("/events/e/registrations", {**data, "email": "c@example.com"}).status_code, 400)
+
+
+class SecurityTests(Base):
+    def test_letter_has_no_links_from_visitor(self):
+        for name in ("Айгүль Асанова", "А. Иванов", "А.Иванов", "O'Neil-Smith", "李雷"):
+            self.assertIn(name, _hello(name, "ru"))
+        for name in ("Win http://evil.example", "evil.com", "www.evil.com", "Приз! Жмите", "a\nb", "x" * 61):
+            self.assertEqual(_hello(name, "ru"), "Здравствуйте!")
+
+    def test_nul_removed_from_query(self):
+        for url in ("/search?q=%00ab", "/members?search=%00a&category=%00", "/news?category=%00"):
+            with CaptureQueriesContext(connection) as sql:
+                self.assertEqual(self.client.get(API + url).status_code, 200)
+            self.assertNotIn("\0", "".join(q["sql"] for q in sql))
+
+    def test_admin_role_cannot_take_over_superuser(self):
+        call_command("setup_roles")
+        root = User.objects.create_superuser("root", password="x")
+        staff = User.objects.create_user("boss", password="x", is_staff=True)
+        staff.groups.add(Group.objects.get(name="Администратор"))
+        self.client.force_login(staff)
+        self.assertEqual(self.client.post(f"/admin/auth/user/{root.pk}/password/", {}).status_code, 403)
+        self.assertEqual(self.client.post(f"/admin/auth/user/{root.pk}/delete/", {"post": "yes"}).status_code, 403)
+        page = self.client.get(f"/admin/auth/user/{staff.pk}/change/")
+        self.assertEqual(page.status_code, 200)
+        self.assertNotIn("is_superuser", page.context["adminform"].form.fields)
 
 
 class ContentTests(Base):

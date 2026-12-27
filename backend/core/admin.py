@@ -308,6 +308,21 @@ admin.site.unregister([User, Group])
 class SiteUserAdmin(TranslatedChoices, UserAdmin):
     list_filter = ("is_staff", "is_superuser", "is_active", ("groups", RoleFilter))
 
+    # Роль «Администратор» управляет сотрудниками, но не может стать суперпользователем или сменить ему пароль.
+    def get_readonly_fields(self, request, obj=None):
+        fields = super().get_readonly_fields(request, obj)
+        return fields if request.user.is_superuser else (*fields, "is_superuser")
+
+    def has_change_permission(self, request, obj=None):
+        return super().has_change_permission(request, obj) and self.allowed(request, obj)
+
+    def has_delete_permission(self, request, obj=None):
+        return super().has_delete_permission(request, obj) and self.allowed(request, obj)
+
+    @staticmethod
+    def allowed(request, obj):
+        return request.user.is_superuser or not (obj and obj.is_superuser)
+
 
 @admin.register(Group)
 class SiteGroupAdmin(TranslatedChoices, GroupAdmin):

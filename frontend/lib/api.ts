@@ -28,10 +28,12 @@ export const PAGE_SIZE = 9;
 const BASE = process.env.API_URL ?? "http://127.0.0.1:8010";
 
 /** Возвращает null на 404, на остальных ошибках бросает исключение (его ловит error.tsx). */
-export async function api<T>(path: string, lang: Lang, params: Record<string, string | undefined> = {}, revalidate = 30): Promise<T | null> {
+export async function api<T>(path: string, lang: Lang, params: Record<string, string | undefined> = {}, revalidate?: number): Promise<T | null> {
   const query = new URLSearchParams({ lang });
   for (const [k, v] of Object.entries(params)) if (v) query.set(k, v);
-  const res = await fetch(`${BASE}/api/v1/${path}?${query}`, { next: { revalidate } });
+  // Ответы с параметрами посетителя не кэшируем: иначе случайные запросы забьют диск сервера.
+  const seconds = revalidate ?? (query.size > 1 ? 0 : 30);
+  const res = await fetch(`${BASE}/api/v1/${path}?${query}`, { next: { revalidate: seconds } });
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`API ${path}: ${res.status}`);
   return res.json();
